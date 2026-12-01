@@ -1,0 +1,4287 @@
+{
+  "record_version": 1,
+  "published_at": "2026-12-01T19:55:35.597Z",
+  "as_of_date": "2026-10-27",
+  "target_date": "2026-10-27",
+  "lag_days_behind_target": 0,
+  "manifest_sha256": "fa954f39fb83d3a951d0896acfb141e1257dc0fd637431452867316e1bc8d680",
+  "manifest_path": "out/2026-10-27/manifest.json",
+  "manifest": {
+    "manifest_version": 1,
+    "extent": {
+      "lat_min": 42,
+      "lat_max": 46.3,
+      "lon_min": -124.5,
+      "lon_max": -116.5,
+      "width_px": 2913,
+      "height_px": 2184,
+      "projection": "web_mercator_epsg3857"
+    },
+    "generated_at": "2026-12-01T19:49:20.1348837Z",
+    "target_date": "2026-10-27",
+    "as_of_date": "2026-10-27",
+    "lag_days_behind_target": 0,
+    "run_kind": "retrospective",
+    "weather": {
+      "source": "open-meteo archive-api v1 (archive)",
+      "model": "ecmwf_ifs",
+      "model_verification": {
+        "model": "ecmwf_ifs",
+        "start": "2026-10-17",
+        "end": "2026-10-19",
+        "hours_compared": 72,
+        "max_abs_difference": {
+          "et0_fao_evapotranspiration": 0,
+          "precipitation": 0,
+          "relative_humidity_2m": 0,
+          "soil_moisture_0_to_7cm": 0,
+          "soil_moisture_7_to_28cm": 0,
+          "soil_temperature_0_to_7cm": 0,
+          "temperature_2m": 0
+        },
+        "agrees": true
+      },
+      "freshness": {
+        "now_utc": "2026-12-01T19:49:20.1348837Z",
+        "target_date": "2026-10-27",
+        "as_of_date": "2026-10-27",
+        "newest_day": "2026-10-27",
+        "oldest_newest_day": "2026-10-27",
+        "lag_days_behind_target": 0,
+        "last_observed_hour": "2026-10-27T23:00:00Z",
+        "points": 200,
+        "points_empty": 0,
+        "points_short": 0,
+        "min_days": 35,
+        "max_days": 35,
+        "points_with_soil_moisture_on_last_day": 197,
+        "points_with_retained_forecast": 0,
+        "forecast_hours_dropped_total": 0,
+        "sources": [
+          "archive_analysis"
+        ]
+      },
+      "allow_forecast_hours": 0,
+      "fetched_at": "2026-12-01T19:49:20.1348837Z",
+      "from_cache": false,
+      "grid_points": 943,
+      "step_degrees": 0.2,
+      "series_days_needed": 35
+    },
+    "weather_summary": {
+      "schema_version": 1,
+      "usable": true,
+      "as_of_date": "2026-10-27",
+      "first_day": "2026-09-23",
+      "observed_through_day": "2026-10-27",
+      "last_observed_hour_utc": "2026-10-27T23:00:00Z",
+      "includes_forecast_days": false,
+      "forecast_days": [],
+      "windows_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ],
+      "thresholds": {
+        "soil_moisture_abort_floor_vwc": 0.2,
+        "soil_moisture_field_capacity_vwc": 0.3,
+        "soil_moisture_saturated_vwc": 0.45,
+        "wet_day_precip_in": 0.01,
+        "source": "mirrors internal/species/timeline.go (fieldCapacity, abortMoisture, vwcSaturated); the two decision thresholds are probe-verified against the live scorer at render time",
+        "probe_verified": true
+      },
+      "region_scheme": {
+        "name": "oregon-bbox-elev-v1",
+        "version": 1,
+        "description": "Ordered first-match rules over longitude, latitude and DEM elevation, with the Cascade crest as a latitude-dependent line anchored on the volcanoes. Oregon's south border is the 42nd parallel exactly; its north and east borders are piecewise-linear approximations of the Columbia and Snake rivers, accurate to about 0.05 deg -- half a cell of the 0.1 deg weather grid, where it was an eighth of a cell of the 0.4 deg grid used before 2026-10-17 -- and to about one cell in the short north-south reach of the Columbia below Longview. Points with no classified land cover (ocean, outside NLCD) are excluded by the caller before assignment.",
+        "elevation_source": "renderer DEM elevation grid (USGS), sampled at the weather grid point",
+        "land_mask": "NLCD classified-land validity; points with no classified land (ocean, outside NLCD) are dropped before assignment",
+        "aggregation": "unweighted mean over the region's weather grid points; each point contributes one value per day, and the 0.4 deg cells differ in area by under 8% across the state"
+      },
+      "grid_points": {
+        "total": 943,
+        "summarised": 182,
+        "dropped_no_series": 743,
+        "dropped_series_does_not_reach_as_of_date": 0,
+        "dropped_no_land_cover": 6,
+        "dropped_no_elevation": 4,
+        "dropped_outside_oregon": 8,
+        "land_cover_available": true
+      },
+      "previous_run": {
+        "path": "out/2026-10-25/manifest.json",
+        "target_date": "2026-10-25",
+        "as_of_date": "2026-10-25",
+        "generated_at": "2026-12-01T19:43:38.7112523Z",
+        "days_between_as_of": 2,
+        "region_scheme_matches": true
+      },
+      "statewide": {
+        "id": "statewide",
+        "name": "Oregon (statewide)",
+        "definition": "every summarised grid point inside the state on classified land; the state spans a rainforest and a desert, so this is a lede, not a forecast",
+        "grid_points": 182,
+        "thin": false,
+        "extent": {
+          "elev_min_ft": 30,
+          "elev_mean_ft": 4385,
+          "elev_max_ft": 7311,
+          "lat_range": [
+            42,
+            42.8
+          ],
+          "lon_range": [
+            -124.5,
+            -117.1
+          ]
+        },
+        "points": [
+          [
+            42.8,
+            -124.5,
+            30
+          ],
+          [
+            42.8,
+            -124.3,
+            664
+          ],
+          [
+            42.8,
+            -124.1,
+            3022
+          ],
+          [
+            42.8,
+            -123.9,
+            2329
+          ],
+          [
+            42.8,
+            -123.7,
+            2865
+          ],
+          [
+            42.8,
+            -123.5,
+            2482
+          ],
+          [
+            42.8,
+            -123.3,
+            2051
+          ],
+          [
+            42.8,
+            -123.1,
+            2249
+          ],
+          [
+            42.8,
+            -122.9,
+            3570
+          ],
+          [
+            42.8,
+            -122.7,
+            2495
+          ],
+          [
+            42.8,
+            -122.5,
+            3026
+          ],
+          [
+            42.8,
+            -122.3,
+            3716
+          ],
+          [
+            42.8,
+            -122.1,
+            5068
+          ],
+          [
+            42.8,
+            -121.9,
+            4894
+          ],
+          [
+            42.8,
+            -121.7,
+            4613
+          ],
+          [
+            42.8,
+            -121.5,
+            4697
+          ],
+          [
+            42.8,
+            -121.3,
+            5916
+          ],
+          [
+            42.8,
+            -121.1,
+            4988
+          ],
+          [
+            42.8,
+            -120.9,
+            6445
+          ],
+          [
+            42.8,
+            -120.7,
+            4150
+          ],
+          [
+            42.8,
+            -120.5,
+            4881
+          ],
+          [
+            42.8,
+            -120.3,
+            4821
+          ],
+          [
+            42.8,
+            -120.1,
+            4697
+          ],
+          [
+            42.8,
+            -119.9,
+            4985
+          ],
+          [
+            42.8,
+            -119.7,
+            5045
+          ],
+          [
+            42.8,
+            -119.5,
+            5040
+          ],
+          [
+            42.8,
+            -119.3,
+            4791
+          ],
+          [
+            42.8,
+            -119.1,
+            4632
+          ],
+          [
+            42.8,
+            -118.9,
+            5173
+          ],
+          [
+            42.8,
+            -118.7,
+            6313
+          ],
+          [
+            42.8,
+            -118.5,
+            7311
+          ],
+          [
+            42.8,
+            -118.3,
+            4286
+          ],
+          [
+            42.8,
+            -118.1,
+            5578
+          ],
+          [
+            42.8,
+            -117.9,
+            4122
+          ],
+          [
+            42.8,
+            -117.7,
+            3763
+          ],
+          [
+            42.8,
+            -117.5,
+            3955
+          ],
+          [
+            42.6,
+            -124.3,
+            593
+          ],
+          [
+            42.6,
+            -124.1,
+            2319
+          ],
+          [
+            42.6,
+            -123.9,
+            3424
+          ],
+          [
+            42.6,
+            -123.7,
+            1931
+          ],
+          [
+            42.6,
+            -123.5,
+            2433
+          ],
+          [
+            42.6,
+            -123.3,
+            2692
+          ],
+          [
+            42.6,
+            -123.1,
+            2867
+          ],
+          [
+            42.6,
+            -122.9,
+            2996
+          ],
+          [
+            42.6,
+            -122.7,
+            2048
+          ],
+          [
+            42.6,
+            -122.5,
+            3353
+          ],
+          [
+            42.6,
+            -122.3,
+            4507
+          ],
+          [
+            42.6,
+            -122.1,
+            4698
+          ],
+          [
+            42.6,
+            -121.9,
+            4283
+          ],
+          [
+            42.6,
+            -121.7,
+            4268
+          ],
+          [
+            42.6,
+            -121.5,
+            5204
+          ],
+          [
+            42.6,
+            -121.3,
+            4968
+          ],
+          [
+            42.6,
+            -121.1,
+            5115
+          ],
+          [
+            42.6,
+            -120.9,
+            6208
+          ],
+          [
+            42.6,
+            -120.7,
+            6712
+          ],
+          [
+            42.6,
+            -120.5,
+            4454
+          ],
+          [
+            42.6,
+            -120.3,
+            5097
+          ],
+          [
+            42.6,
+            -120.1,
+            5236
+          ],
+          [
+            42.6,
+            -119.9,
+            4843
+          ],
+          [
+            42.6,
+            -119.7,
+            4469
+          ],
+          [
+            42.6,
+            -119.5,
+            5202
+          ],
+          [
+            42.6,
+            -119.3,
+            4888
+          ],
+          [
+            42.6,
+            -119.1,
+            4551
+          ],
+          [
+            42.6,
+            -118.9,
+            5524
+          ],
+          [
+            42.6,
+            -118.7,
+            5872
+          ],
+          [
+            42.6,
+            -118.5,
+            4072
+          ],
+          [
+            42.6,
+            -118.3,
+            4802
+          ],
+          [
+            42.6,
+            -118.1,
+            4097
+          ],
+          [
+            42.6,
+            -117.9,
+            3980
+          ],
+          [
+            42.6,
+            -117.7,
+            3962
+          ],
+          [
+            42.6,
+            -117.5,
+            4273
+          ],
+          [
+            42.6,
+            -117.3,
+            4803
+          ],
+          [
+            42.6,
+            -117.1,
+            4861
+          ],
+          [
+            42.4,
+            -124.3,
+            2653
+          ],
+          [
+            42.4,
+            -124.1,
+            3511
+          ],
+          [
+            42.4,
+            -123.9,
+            619
+          ],
+          [
+            42.4,
+            -123.7,
+            2276
+          ],
+          [
+            42.4,
+            -123.5,
+            1925
+          ],
+          [
+            42.4,
+            -123.3,
+            1262
+          ],
+          [
+            42.4,
+            -123.1,
+            2341
+          ],
+          [
+            42.4,
+            -122.9,
+            1266
+          ],
+          [
+            42.4,
+            -122.7,
+            2364
+          ],
+          [
+            42.4,
+            -122.5,
+            3173
+          ],
+          [
+            42.4,
+            -122.3,
+            5000
+          ],
+          [
+            42.4,
+            -122.1,
+            5535
+          ],
+          [
+            42.4,
+            -121.7,
+            6022
+          ],
+          [
+            42.4,
+            -121.5,
+            5361
+          ],
+          [
+            42.4,
+            -121.3,
+            4406
+          ],
+          [
+            42.4,
+            -121.1,
+            4774
+          ],
+          [
+            42.4,
+            -120.9,
+            5003
+          ],
+          [
+            42.4,
+            -120.7,
+            6351
+          ],
+          [
+            42.4,
+            -120.5,
+            6721
+          ],
+          [
+            42.4,
+            -120.3,
+            4628
+          ],
+          [
+            42.4,
+            -120.1,
+            5780
+          ],
+          [
+            42.4,
+            -119.9,
+            4483
+          ],
+          [
+            42.4,
+            -119.7,
+            5952
+          ],
+          [
+            42.4,
+            -119.5,
+            5289
+          ],
+          [
+            42.4,
+            -119.3,
+            5869
+          ],
+          [
+            42.4,
+            -119.1,
+            5059
+          ],
+          [
+            42.4,
+            -118.9,
+            4559
+          ],
+          [
+            42.4,
+            -118.7,
+            6301
+          ],
+          [
+            42.4,
+            -118.5,
+            4026
+          ],
+          [
+            42.4,
+            -118.3,
+            4222
+          ],
+          [
+            42.4,
+            -118.1,
+            4448
+          ],
+          [
+            42.4,
+            -117.9,
+            5010
+          ],
+          [
+            42.4,
+            -117.7,
+            4846
+          ],
+          [
+            42.4,
+            -117.5,
+            5209
+          ],
+          [
+            42.4,
+            -117.3,
+            5098
+          ],
+          [
+            42.4,
+            -117.1,
+            5067
+          ],
+          [
+            42.2,
+            -124.3,
+            999
+          ],
+          [
+            42.2,
+            -124.1,
+            952
+          ],
+          [
+            42.2,
+            -123.9,
+            2465
+          ],
+          [
+            42.2,
+            -123.7,
+            2610
+          ],
+          [
+            42.2,
+            -123.5,
+            4012
+          ],
+          [
+            42.2,
+            -123.3,
+            1583
+          ],
+          [
+            42.2,
+            -123.1,
+            3645
+          ],
+          [
+            42.2,
+            -122.9,
+            4609
+          ],
+          [
+            42.2,
+            -122.7,
+            1791
+          ],
+          [
+            42.2,
+            -122.5,
+            5943
+          ],
+          [
+            42.2,
+            -122.3,
+            4131
+          ],
+          [
+            42.2,
+            -122.1,
+            4317
+          ],
+          [
+            42.2,
+            -121.9,
+            4511
+          ],
+          [
+            42.2,
+            -121.7,
+            4205
+          ],
+          [
+            42.2,
+            -121.5,
+            4108
+          ],
+          [
+            42.2,
+            -121.3,
+            4278
+          ],
+          [
+            42.2,
+            -121.1,
+            4804
+          ],
+          [
+            42.2,
+            -120.9,
+            5567
+          ],
+          [
+            42.2,
+            -120.7,
+            4922
+          ],
+          [
+            42.2,
+            -120.5,
+            4903
+          ],
+          [
+            42.2,
+            -120.3,
+            5597
+          ],
+          [
+            42.2,
+            -120.1,
+            5632
+          ],
+          [
+            42.2,
+            -119.9,
+            4902
+          ],
+          [
+            42.2,
+            -119.7,
+            5618
+          ],
+          [
+            42.2,
+            -119.5,
+            5206
+          ],
+          [
+            42.2,
+            -119.3,
+            5808
+          ],
+          [
+            42.2,
+            -119.1,
+            5320
+          ],
+          [
+            42.2,
+            -118.9,
+            5220
+          ],
+          [
+            42.2,
+            -118.7,
+            5210
+          ],
+          [
+            42.2,
+            -118.5,
+            4634
+          ],
+          [
+            42.2,
+            -118.3,
+            4985
+          ],
+          [
+            42.2,
+            -118.1,
+            6033
+          ],
+          [
+            42.2,
+            -117.9,
+            4963
+          ],
+          [
+            42.2,
+            -117.7,
+            5700
+          ],
+          [
+            42.2,
+            -117.5,
+            6012
+          ],
+          [
+            42.2,
+            -117.3,
+            5576
+          ],
+          [
+            42.2,
+            -117.1,
+            5336
+          ],
+          [
+            42,
+            -124.1,
+            933
+          ],
+          [
+            42,
+            -123.9,
+            2265
+          ],
+          [
+            42,
+            -123.7,
+            1914
+          ],
+          [
+            42,
+            -123.5,
+            4966
+          ],
+          [
+            42,
+            -123.3,
+            5086
+          ],
+          [
+            42,
+            -123.1,
+            2573
+          ],
+          [
+            42,
+            -122.9,
+            6039
+          ],
+          [
+            42,
+            -122.7,
+            3910
+          ],
+          [
+            42,
+            -122.5,
+            3356
+          ],
+          [
+            42,
+            -122.3,
+            3278
+          ],
+          [
+            42,
+            -122.1,
+            4214
+          ],
+          [
+            42,
+            -121.9,
+            4180
+          ],
+          [
+            42,
+            -121.7,
+            4084
+          ],
+          [
+            42,
+            -121.5,
+            4047
+          ],
+          [
+            42,
+            -121.3,
+            4954
+          ],
+          [
+            42,
+            -121.1,
+            4550
+          ],
+          [
+            42,
+            -120.9,
+            5390
+          ],
+          [
+            42,
+            -120.7,
+            5851
+          ],
+          [
+            42,
+            -120.5,
+            4714
+          ],
+          [
+            42,
+            -120.3,
+            4804
+          ],
+          [
+            42,
+            -120.1,
+            6261
+          ],
+          [
+            42,
+            -119.9,
+            5615
+          ],
+          [
+            42,
+            -119.7,
+            6624
+          ],
+          [
+            42,
+            -119.5,
+            5238
+          ],
+          [
+            42,
+            -119.3,
+            5948
+          ],
+          [
+            42,
+            -119.1,
+            5988
+          ],
+          [
+            42,
+            -118.9,
+            5064
+          ],
+          [
+            42,
+            -118.7,
+            5718
+          ],
+          [
+            42,
+            -118.5,
+            4718
+          ],
+          [
+            42,
+            -118.3,
+            7138
+          ],
+          [
+            42,
+            -118.1,
+            5411
+          ],
+          [
+            42,
+            -117.9,
+            5049
+          ],
+          [
+            42,
+            -117.7,
+            4514
+          ],
+          [
+            42,
+            -117.5,
+            5311
+          ],
+          [
+            42,
+            -117.3,
+            6060
+          ],
+          [
+            42,
+            -117.1,
+            5448
+          ]
+        ],
+        "days_available": 35,
+        "first_day": "2026-09-23",
+        "last_day": "2026-10-27",
+        "forecast_days": [],
+        "precip": {
+          "windows": [
+            {
+              "days": 1,
+              "days_used": 1,
+              "points_used": 182,
+              "mean_in": 0.097,
+              "mean_mm": 2.5,
+              "min_in": 0,
+              "min_mm": 0,
+              "max_in": 0.418,
+              "max_mm": 10.6,
+              "prior_window_mean_in": 0.227,
+              "prior_window_mean_mm": 5.8,
+              "change_vs_prior_window_in": -0.13,
+              "change_vs_prior_window_mm": -3.3,
+              "forecast_days_in_window": 0
+            },
+            {
+              "days": 3,
+              "days_used": 3,
+              "points_used": 182,
+              "mean_in": 0.326,
+              "mean_mm": 8.3,
+              "min_in": 0.02,
+              "min_mm": 0.5,
+              "max_in": 1.502,
+              "max_mm": 38.2,
+              "prior_window_mean_in": 0.423,
+              "prior_window_mean_mm": 10.7,
+              "change_vs_prior_window_in": -0.097,
+              "change_vs_prior_window_mm": -2.5,
+              "forecast_days_in_window": 0
+            },
+            {
+              "days": 7,
+              "days_used": 7,
+              "points_used": 182,
+              "mean_in": 0.751,
+              "mean_mm": 19.1,
+              "min_in": 0.124,
+              "min_mm": 3.1,
+              "max_in": 1.923,
+              "max_mm": 48.8,
+              "prior_window_mean_in": 0.009,
+              "prior_window_mean_mm": 0.2,
+              "change_vs_prior_window_in": 0.741,
+              "change_vs_prior_window_mm": 18.8,
+              "forecast_days_in_window": 0
+            },
+            {
+              "days": 14,
+              "days_used": 14,
+              "points_used": 182,
+              "mean_in": 0.76,
+              "mean_mm": 19.3,
+              "min_in": 0.124,
+              "min_mm": 3.1,
+              "max_in": 1.923,
+              "max_mm": 48.8,
+              "prior_window_mean_in": 0.029,
+              "prior_window_mean_mm": 0.7,
+              "change_vs_prior_window_in": 0.731,
+              "change_vs_prior_window_mm": 18.6,
+              "forecast_days_in_window": 0
+            },
+            {
+              "days": 30,
+              "days_used": 30,
+              "points_used": 182,
+              "mean_in": 0.802,
+              "mean_mm": 20.4,
+              "min_in": 0.204,
+              "min_mm": 5.2,
+              "max_in": 1.987,
+              "max_mm": 50.5,
+              "prior_window_mean_in": null,
+              "prior_window_mean_mm": null,
+              "change_vs_prior_window_in": null,
+              "change_vs_prior_window_mm": null,
+              "forecast_days_in_window": 0
+            }
+          ],
+          "wet_days_last_7_mean": 3.73,
+          "wet_day_threshold_in": 0.01,
+          "days_since_measurable_rain_median": 0,
+          "days_since_measurable_rain_max": 1,
+          "points_with_no_measurable_rain_in_series": 0
+        },
+        "soil_moisture": {
+          "points_with_reading": 182,
+          "points_total": 182,
+          "latest_mean_vwc": 0.2287,
+          "latest_min_vwc": 0.0231,
+          "latest_max_vwc": 0.4455,
+          "trailing_3d_mean_vwc": 0.2173,
+          "value_7d_ago_mean_vwc": 0.1094,
+          "change_over_7d_vwc": 0.1193,
+          "value_14d_ago_mean_vwc": 0.1217,
+          "change_over_14d_vwc": 0.107,
+          "deep_7_to_28cm_latest_mean_vwc": 0.1847,
+          "points_at_or_above_field_capacity": 57,
+          "points_at_or_above_abort_floor": 101,
+          "points_below_abort_floor": 81,
+          "pct_at_or_above_field_capacity": 31.3,
+          "pct_at_or_above_abort_floor": 55.5,
+          "state": "between_abort_floor_and_field_capacity",
+          "field_capacity_crossing": {
+            "state": "below",
+            "on_date": null,
+            "days_ago": null
+          },
+          "abort_floor_crossing": {
+            "state": "crossed",
+            "on_date": "2026-10-23",
+            "days_ago": 4
+          },
+          "consecutive_days_at_or_above_abort_floor": 5
+        },
+        "air_temp_f": {
+          "trailing_3d_mean_f": 41.3,
+          "min_daily_min_last_7d_f": 18.1,
+          "max_daily_max_last_7d_f": 82.1,
+          "extremes_basis": "daily minimum and maximum",
+          "change_vs_7d_ago_f": -10.9,
+          "cooling_trend_f_positive_is_cooling": -0.7
+        },
+        "soil_temp_f": {
+          "trailing_3d_mean_f": 40.7,
+          "min_daily_min_last_7d_f": 28.4,
+          "max_daily_max_last_7d_f": 60.7,
+          "extremes_basis": "daily MEAN (the series carries no sub-daily soil extremes), so the real swing is wider",
+          "change_vs_7d_ago_f": -10,
+          "cooling_trend_f_positive_is_cooling": 1.2
+        },
+        "previous_run_values": {
+          "precip_7d_in": 0.421,
+          "precip_7d_mm": 10.7,
+          "soil_moisture_latest_mean_vwc": 0.2025,
+          "soil_moisture_trailing_3d_mean_vwc": 0.2141,
+          "air_temp_trailing_3d_mean_f": 41.6,
+          "soil_temp_trailing_3d_mean_f": 42
+        },
+        "change_since_previous_run": {
+          "precip_7d_in": 0.33,
+          "precip_7d_mm": 8.4,
+          "soil_moisture_latest_mean_vwc": 0.0262,
+          "soil_moisture_trailing_3d_mean_vwc": 0.0032,
+          "air_temp_trailing_3d_mean_f": -0.3,
+          "soil_temp_trailing_3d_mean_f": -1.3
+        }
+      },
+      "regions": [
+        {
+          "id": "coast",
+          "name": "Coast & coastal valleys",
+          "definition": "lon <= -123.6 and elevation < 1000 ft: the beach plain from Astoria to Brookings AND the coastal river valleys behind it (Nehalem, Siletz, Alsea, Smith), which share its marine climate. Ocean points are excluded by land cover, not by this rule",
+          "grid_points": 7,
+          "thin": false,
+          "extent": {
+            "elev_min_ft": 30,
+            "elev_mean_ft": 684,
+            "elev_max_ft": 999,
+            "lat_range": [
+              42,
+              42.8
+            ],
+            "lon_range": [
+              -124.5,
+              -123.9
+            ]
+          },
+          "points": [
+            [
+              42.8,
+              -124.5,
+              30
+            ],
+            [
+              42.8,
+              -124.3,
+              664
+            ],
+            [
+              42.6,
+              -124.3,
+              593
+            ],
+            [
+              42.4,
+              -123.9,
+              619
+            ],
+            [
+              42.2,
+              -124.3,
+              999
+            ],
+            [
+              42.2,
+              -124.1,
+              952
+            ],
+            [
+              42,
+              -124.1,
+              933
+            ]
+          ],
+          "days_available": 35,
+          "first_day": "2026-09-23",
+          "last_day": "2026-10-27",
+          "forecast_days": [],
+          "precip": {
+            "windows": [
+              {
+                "days": 1,
+                "days_used": 1,
+                "points_used": 7,
+                "mean_in": 0.253,
+                "mean_mm": 6.4,
+                "min_in": 0.118,
+                "min_mm": 3,
+                "max_in": 0.31,
+                "max_mm": 7.9,
+                "prior_window_mean_in": 0.931,
+                "prior_window_mean_mm": 23.7,
+                "change_vs_prior_window_in": -0.679,
+                "change_vs_prior_window_mm": -17.2,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 3,
+                "days_used": 3,
+                "points_used": 7,
+                "mean_in": 1.234,
+                "mean_mm": 31.3,
+                "min_in": 0.962,
+                "min_mm": 24.4,
+                "max_in": 1.502,
+                "max_mm": 38.2,
+                "prior_window_mean_in": 0.013,
+                "prior_window_mean_mm": 0.3,
+                "change_vs_prior_window_in": 1.222,
+                "change_vs_prior_window_mm": 31,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 7,
+                "days_used": 7,
+                "points_used": 7,
+                "mean_in": 1.247,
+                "mean_mm": 31.7,
+                "min_in": 0.962,
+                "min_mm": 24.4,
+                "max_in": 1.502,
+                "max_mm": 38.2,
+                "prior_window_mean_in": 0.011,
+                "prior_window_mean_mm": 0.3,
+                "change_vs_prior_window_in": 1.235,
+                "change_vs_prior_window_mm": 31.4,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 14,
+                "days_used": 14,
+                "points_used": 7,
+                "mean_in": 1.258,
+                "mean_mm": 32,
+                "min_in": 0.974,
+                "min_mm": 24.7,
+                "max_in": 1.506,
+                "max_mm": 38.3,
+                "prior_window_mean_in": 0.001,
+                "prior_window_mean_mm": 0,
+                "change_vs_prior_window_in": 1.257,
+                "change_vs_prior_window_mm": 31.9,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 30,
+                "days_used": 30,
+                "points_used": 7,
+                "mean_in": 1.259,
+                "mean_mm": 32,
+                "min_in": 0.974,
+                "min_mm": 24.7,
+                "max_in": 1.506,
+                "max_mm": 38.3,
+                "prior_window_mean_in": null,
+                "prior_window_mean_mm": null,
+                "change_vs_prior_window_in": null,
+                "change_vs_prior_window_mm": null,
+                "forecast_days_in_window": 0
+              }
+            ],
+            "wet_days_last_7_mean": 2.71,
+            "wet_day_threshold_in": 0.01,
+            "days_since_measurable_rain_median": 0,
+            "days_since_measurable_rain_max": 0,
+            "points_with_no_measurable_rain_in_series": 0
+          },
+          "soil_moisture": {
+            "points_with_reading": 7,
+            "points_total": 7,
+            "latest_mean_vwc": 0.3712,
+            "latest_min_vwc": 0.3524,
+            "latest_max_vwc": 0.3873,
+            "trailing_3d_mean_vwc": 0.3081,
+            "value_7d_ago_mean_vwc": 0.1731,
+            "change_over_7d_vwc": 0.1981,
+            "value_14d_ago_mean_vwc": 0.1932,
+            "change_over_14d_vwc": 0.178,
+            "deep_7_to_28cm_latest_mean_vwc": 0.2913,
+            "points_at_or_above_field_capacity": 7,
+            "points_at_or_above_abort_floor": 7,
+            "points_below_abort_floor": 0,
+            "pct_at_or_above_field_capacity": 100,
+            "pct_at_or_above_abort_floor": 100,
+            "state": "at_or_above_field_capacity",
+            "field_capacity_crossing": {
+              "state": "crossed",
+              "on_date": "2026-10-26",
+              "days_ago": 1
+            },
+            "abort_floor_crossing": {
+              "state": "crossed",
+              "on_date": "2026-10-26",
+              "days_ago": 1
+            },
+            "consecutive_days_at_or_above_abort_floor": 2
+          },
+          "air_temp_f": {
+            "trailing_3d_mean_f": 49.9,
+            "min_daily_min_last_7d_f": 35.3,
+            "max_daily_max_last_7d_f": 82.1,
+            "extremes_basis": "daily minimum and maximum",
+            "change_vs_7d_ago_f": -2.7,
+            "cooling_trend_f_positive_is_cooling": 1.2
+          },
+          "soil_temp_f": {
+            "trailing_3d_mean_f": 50.4,
+            "min_daily_min_last_7d_f": 47.3,
+            "max_daily_max_last_7d_f": 57.2,
+            "extremes_basis": "daily MEAN (the series carries no sub-daily soil extremes), so the real swing is wider",
+            "change_vs_7d_ago_f": -3.9,
+            "cooling_trend_f_positive_is_cooling": 1.1
+          },
+          "previous_run_values": {
+            "precip_7d_in": 0.398,
+            "precip_7d_mm": 10.1,
+            "soil_moisture_latest_mean_vwc": 0.2069,
+            "soil_moisture_trailing_3d_mean_vwc": 0.1899,
+            "air_temp_trailing_3d_mean_f": 48.9,
+            "soil_temp_trailing_3d_mean_f": 49.2
+          },
+          "change_since_previous_run": {
+            "precip_7d_in": 0.849,
+            "precip_7d_mm": 21.6,
+            "soil_moisture_latest_mean_vwc": 0.1643,
+            "soil_moisture_trailing_3d_mean_vwc": 0.1182,
+            "air_temp_trailing_3d_mean_f": 1,
+            "soil_temp_trailing_3d_mean_f": 1.2
+          }
+        },
+        {
+          "id": "coast_range",
+          "name": "Coast Range",
+          "definition": "lat >= 43.4, lon <= -123.1 and elevation >= 1000 ft: the timbered ridge between the coast and the Willamette Valley. The eastern limit is -123.1 because the Coast Range does not reach further east at any latitude; a looser limit put the Umpqua National Forest in it",
+          "grid_points": 0,
+          "thin": true,
+          "thin_note": "no weather grid point on classified land fell in this region; nothing can be said about it",
+          "extent": {
+            "elev_min_ft": 0,
+            "elev_mean_ft": 0,
+            "elev_max_ft": 0,
+            "lat_range": [
+              0,
+              0
+            ],
+            "lon_range": [
+              0,
+              0
+            ]
+          },
+          "points": null,
+          "days_available": 0,
+          "first_day": "",
+          "last_day": "",
+          "forecast_days": null,
+          "precip": {
+            "windows": null,
+            "wet_days_last_7_mean": 0,
+            "wet_day_threshold_in": 0.01,
+            "days_since_measurable_rain_median": null,
+            "days_since_measurable_rain_max": null,
+            "points_with_no_measurable_rain_in_series": 0
+          },
+          "soil_moisture": {
+            "points_with_reading": 0,
+            "points_total": 0,
+            "latest_mean_vwc": null,
+            "latest_min_vwc": null,
+            "latest_max_vwc": null,
+            "trailing_3d_mean_vwc": null,
+            "value_7d_ago_mean_vwc": null,
+            "change_over_7d_vwc": null,
+            "value_14d_ago_mean_vwc": null,
+            "change_over_14d_vwc": null,
+            "deep_7_to_28cm_latest_mean_vwc": null,
+            "points_at_or_above_field_capacity": 0,
+            "points_at_or_above_abort_floor": 0,
+            "points_below_abort_floor": 0,
+            "pct_at_or_above_field_capacity": 0,
+            "pct_at_or_above_abort_floor": 0,
+            "state": "unknown",
+            "field_capacity_crossing": {
+              "state": "unknown",
+              "on_date": null,
+              "days_ago": null
+            },
+            "abort_floor_crossing": {
+              "state": "unknown",
+              "on_date": null,
+              "days_ago": null
+            },
+            "consecutive_days_at_or_above_abort_floor": 0
+          },
+          "air_temp_f": {
+            "trailing_3d_mean_f": null,
+            "min_daily_min_last_7d_f": null,
+            "max_daily_max_last_7d_f": null,
+            "extremes_basis": "",
+            "change_vs_7d_ago_f": null,
+            "cooling_trend_f_positive_is_cooling": null
+          },
+          "soil_temp_f": {
+            "trailing_3d_mean_f": null,
+            "min_daily_min_last_7d_f": null,
+            "max_daily_max_last_7d_f": null,
+            "extremes_basis": "",
+            "change_vs_7d_ago_f": null,
+            "cooling_trend_f_positive_is_cooling": null
+          },
+          "previous_run_values": {
+            "precip_7d_in": 0.524,
+            "precip_7d_mm": 13.3,
+            "soil_moisture_latest_mean_vwc": 0.2465,
+            "soil_moisture_trailing_3d_mean_vwc": 0.2222,
+            "air_temp_trailing_3d_mean_f": 44.8,
+            "soil_temp_trailing_3d_mean_f": 44.9
+          },
+          "change_since_previous_run": {
+            "precip_7d_in": null,
+            "precip_7d_mm": null,
+            "soil_moisture_latest_mean_vwc": null,
+            "soil_moisture_trailing_3d_mean_vwc": null,
+            "air_temp_trailing_3d_mean_f": null,
+            "soil_temp_trailing_3d_mean_f": null
+          }
+        },
+        {
+          "id": "siskiyous",
+          "name": "Siskiyous & southwest interior",
+          "definition": "lat < 43.4 and west of the tapering Klamath-Siskiyou eastern edge (-122.35 at the California line, -123.2 by lat 43.4): the Siskiyou and Klamath mountains with the Rogue and Umpqua valleys they enclose",
+          "grid_points": 39,
+          "thin": false,
+          "extent": {
+            "elev_min_ft": 1262,
+            "elev_mean_ft": 2914,
+            "elev_max_ft": 6039,
+            "lat_range": [
+              42,
+              42.8
+            ],
+            "lon_range": [
+              -124.3,
+              -122.5
+            ]
+          },
+          "points": [
+            [
+              42.8,
+              -124.1,
+              3022
+            ],
+            [
+              42.8,
+              -123.9,
+              2329
+            ],
+            [
+              42.8,
+              -123.7,
+              2865
+            ],
+            [
+              42.8,
+              -123.5,
+              2482
+            ],
+            [
+              42.8,
+              -123.3,
+              2051
+            ],
+            [
+              42.8,
+              -123.1,
+              2249
+            ],
+            [
+              42.8,
+              -122.9,
+              3570
+            ],
+            [
+              42.6,
+              -124.1,
+              2319
+            ],
+            [
+              42.6,
+              -123.9,
+              3424
+            ],
+            [
+              42.6,
+              -123.7,
+              1931
+            ],
+            [
+              42.6,
+              -123.5,
+              2433
+            ],
+            [
+              42.6,
+              -123.3,
+              2692
+            ],
+            [
+              42.6,
+              -123.1,
+              2867
+            ],
+            [
+              42.6,
+              -122.9,
+              2996
+            ],
+            [
+              42.6,
+              -122.7,
+              2048
+            ],
+            [
+              42.4,
+              -124.3,
+              2653
+            ],
+            [
+              42.4,
+              -124.1,
+              3511
+            ],
+            [
+              42.4,
+              -123.7,
+              2276
+            ],
+            [
+              42.4,
+              -123.5,
+              1925
+            ],
+            [
+              42.4,
+              -123.3,
+              1262
+            ],
+            [
+              42.4,
+              -123.1,
+              2341
+            ],
+            [
+              42.4,
+              -122.9,
+              1266
+            ],
+            [
+              42.4,
+              -122.7,
+              2364
+            ],
+            [
+              42.2,
+              -123.9,
+              2465
+            ],
+            [
+              42.2,
+              -123.7,
+              2610
+            ],
+            [
+              42.2,
+              -123.5,
+              4012
+            ],
+            [
+              42.2,
+              -123.3,
+              1583
+            ],
+            [
+              42.2,
+              -123.1,
+              3645
+            ],
+            [
+              42.2,
+              -122.9,
+              4609
+            ],
+            [
+              42.2,
+              -122.7,
+              1791
+            ],
+            [
+              42.2,
+              -122.5,
+              5943
+            ],
+            [
+              42,
+              -123.9,
+              2265
+            ],
+            [
+              42,
+              -123.7,
+              1914
+            ],
+            [
+              42,
+              -123.5,
+              4966
+            ],
+            [
+              42,
+              -123.3,
+              5086
+            ],
+            [
+              42,
+              -123.1,
+              2573
+            ],
+            [
+              42,
+              -122.9,
+              6039
+            ],
+            [
+              42,
+              -122.7,
+              3910
+            ],
+            [
+              42,
+              -122.5,
+              3356
+            ]
+          ],
+          "days_available": 35,
+          "first_day": "2026-09-23",
+          "last_day": "2026-10-27",
+          "forecast_days": [],
+          "precip": {
+            "windows": [
+              {
+                "days": 1,
+                "days_used": 1,
+                "points_used": 39,
+                "mean_in": 0.212,
+                "mean_mm": 5.4,
+                "min_in": 0.032,
+                "min_mm": 0.8,
+                "max_in": 0.418,
+                "max_mm": 10.6,
+                "prior_window_mean_in": 0.487,
+                "prior_window_mean_mm": 12.4,
+                "change_vs_prior_window_in": -0.276,
+                "change_vs_prior_window_mm": -7,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 3,
+                "days_used": 3,
+                "points_used": 39,
+                "mean_in": 0.699,
+                "mean_mm": 17.8,
+                "min_in": 0.092,
+                "min_mm": 2.3,
+                "max_in": 1.359,
+                "max_mm": 34.5,
+                "prior_window_mean_in": 0.109,
+                "prior_window_mean_mm": 2.8,
+                "change_vs_prior_window_in": 0.59,
+                "change_vs_prior_window_mm": 15,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 7,
+                "days_used": 7,
+                "points_used": 39,
+                "mean_in": 0.809,
+                "mean_mm": 20.5,
+                "min_in": 0.491,
+                "min_mm": 12.5,
+                "max_in": 1.371,
+                "max_mm": 34.8,
+                "prior_window_mean_in": 0.028,
+                "prior_window_mean_mm": 0.7,
+                "change_vs_prior_window_in": 0.781,
+                "change_vs_prior_window_mm": 19.8,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 14,
+                "days_used": 14,
+                "points_used": 39,
+                "mean_in": 0.837,
+                "mean_mm": 21.3,
+                "min_in": 0.511,
+                "min_mm": 13,
+                "max_in": 1.371,
+                "max_mm": 34.8,
+                "prior_window_mean_in": 0.015,
+                "prior_window_mean_mm": 0.4,
+                "change_vs_prior_window_in": 0.822,
+                "change_vs_prior_window_mm": 20.9,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 30,
+                "days_used": 30,
+                "points_used": 39,
+                "mean_in": 0.857,
+                "mean_mm": 21.8,
+                "min_in": 0.511,
+                "min_mm": 13,
+                "max_in": 1.371,
+                "max_mm": 34.8,
+                "prior_window_mean_in": null,
+                "prior_window_mean_mm": null,
+                "change_vs_prior_window_in": null,
+                "change_vs_prior_window_mm": null,
+                "forecast_days_in_window": 0
+              }
+            ],
+            "wet_days_last_7_mean": 3.28,
+            "wet_day_threshold_in": 0.01,
+            "days_since_measurable_rain_median": 0,
+            "days_since_measurable_rain_max": 0,
+            "points_with_no_measurable_rain_in_series": 0
+          },
+          "soil_moisture": {
+            "points_with_reading": 39,
+            "points_total": 39,
+            "latest_mean_vwc": 0.3605,
+            "latest_min_vwc": 0.223,
+            "latest_max_vwc": 0.4455,
+            "trailing_3d_mean_vwc": 0.2978,
+            "value_7d_ago_mean_vwc": 0.2042,
+            "change_over_7d_vwc": 0.1563,
+            "value_14d_ago_mean_vwc": 0.2023,
+            "change_over_14d_vwc": 0.1582,
+            "deep_7_to_28cm_latest_mean_vwc": 0.2567,
+            "points_at_or_above_field_capacity": 34,
+            "points_at_or_above_abort_floor": 39,
+            "points_below_abort_floor": 0,
+            "pct_at_or_above_field_capacity": 87.2,
+            "pct_at_or_above_abort_floor": 100,
+            "state": "at_or_above_field_capacity",
+            "field_capacity_crossing": {
+              "state": "crossed",
+              "on_date": "2026-10-26",
+              "days_ago": 1
+            },
+            "abort_floor_crossing": {
+              "state": "crossed",
+              "on_date": "2026-10-20",
+              "days_ago": 7
+            },
+            "consecutive_days_at_or_above_abort_floor": 8
+          },
+          "air_temp_f": {
+            "trailing_3d_mean_f": 45.1,
+            "min_daily_min_last_7d_f": 23.5,
+            "max_daily_max_last_7d_f": 78.6,
+            "extremes_basis": "daily minimum and maximum",
+            "change_vs_7d_ago_f": -5.9,
+            "cooling_trend_f_positive_is_cooling": 0.5
+          },
+          "soil_temp_f": {
+            "trailing_3d_mean_f": 45.3,
+            "min_daily_min_last_7d_f": 31.8,
+            "max_daily_max_last_7d_f": 58.2,
+            "extremes_basis": "daily MEAN (the series carries no sub-daily soil extremes), so the real swing is wider",
+            "change_vs_7d_ago_f": -6,
+            "cooling_trend_f_positive_is_cooling": 0.4
+          },
+          "previous_run_values": {
+            "precip_7d_in": 0.131,
+            "precip_7d_mm": 3.3,
+            "soil_moisture_latest_mean_vwc": 0.2137,
+            "soil_moisture_trailing_3d_mean_vwc": 0.2197,
+            "air_temp_trailing_3d_mean_f": 45.9,
+            "soil_temp_trailing_3d_mean_f": 46.1
+          },
+          "change_since_previous_run": {
+            "precip_7d_in": 0.678,
+            "precip_7d_mm": 17.2,
+            "soil_moisture_latest_mean_vwc": 0.1468,
+            "soil_moisture_trailing_3d_mean_vwc": 0.0781,
+            "air_temp_trailing_3d_mean_f": -0.8,
+            "soil_temp_trailing_3d_mean_f": -0.8
+          }
+        },
+        {
+          "id": "willamette_valley",
+          "name": "Willamette Valley",
+          "definition": "lat >= 43.4, -123.6 <= lon <= -122.0 and elevation < 1000 ft: the valley floor, farmland and metro included, and at this grid spacing the continuous lower-Columbia lowland north of Portland with it",
+          "grid_points": 0,
+          "thin": true,
+          "thin_note": "no weather grid point on classified land fell in this region; nothing can be said about it",
+          "extent": {
+            "elev_min_ft": 0,
+            "elev_mean_ft": 0,
+            "elev_max_ft": 0,
+            "lat_range": [
+              0,
+              0
+            ],
+            "lon_range": [
+              0,
+              0
+            ]
+          },
+          "points": null,
+          "days_available": 0,
+          "first_day": "",
+          "last_day": "",
+          "forecast_days": null,
+          "precip": {
+            "windows": null,
+            "wet_days_last_7_mean": 0,
+            "wet_day_threshold_in": 0.01,
+            "days_since_measurable_rain_median": null,
+            "days_since_measurable_rain_max": null,
+            "points_with_no_measurable_rain_in_series": 0
+          },
+          "soil_moisture": {
+            "points_with_reading": 0,
+            "points_total": 0,
+            "latest_mean_vwc": null,
+            "latest_min_vwc": null,
+            "latest_max_vwc": null,
+            "trailing_3d_mean_vwc": null,
+            "value_7d_ago_mean_vwc": null,
+            "change_over_7d_vwc": null,
+            "value_14d_ago_mean_vwc": null,
+            "change_over_14d_vwc": null,
+            "deep_7_to_28cm_latest_mean_vwc": null,
+            "points_at_or_above_field_capacity": 0,
+            "points_at_or_above_abort_floor": 0,
+            "points_below_abort_floor": 0,
+            "pct_at_or_above_field_capacity": 0,
+            "pct_at_or_above_abort_floor": 0,
+            "state": "unknown",
+            "field_capacity_crossing": {
+              "state": "unknown",
+              "on_date": null,
+              "days_ago": null
+            },
+            "abort_floor_crossing": {
+              "state": "unknown",
+              "on_date": null,
+              "days_ago": null
+            },
+            "consecutive_days_at_or_above_abort_floor": 0
+          },
+          "air_temp_f": {
+            "trailing_3d_mean_f": null,
+            "min_daily_min_last_7d_f": null,
+            "max_daily_max_last_7d_f": null,
+            "extremes_basis": "",
+            "change_vs_7d_ago_f": null,
+            "cooling_trend_f_positive_is_cooling": null
+          },
+          "soil_temp_f": {
+            "trailing_3d_mean_f": null,
+            "min_daily_min_last_7d_f": null,
+            "max_daily_max_last_7d_f": null,
+            "extremes_basis": "",
+            "change_vs_7d_ago_f": null,
+            "cooling_trend_f_positive_is_cooling": null
+          },
+          "previous_run_values": {
+            "precip_7d_in": 0.476,
+            "precip_7d_mm": 12.1,
+            "soil_moisture_latest_mean_vwc": 0.1873,
+            "soil_moisture_trailing_3d_mean_vwc": 0.1677,
+            "air_temp_trailing_3d_mean_f": 47.3,
+            "soil_temp_trailing_3d_mean_f": 48.6
+          },
+          "change_since_previous_run": {
+            "precip_7d_in": null,
+            "precip_7d_mm": null,
+            "soil_moisture_latest_mean_vwc": null,
+            "soil_moisture_trailing_3d_mean_vwc": null,
+            "air_temp_trailing_3d_mean_f": null,
+            "soil_temp_trailing_3d_mean_f": null
+          }
+        },
+        {
+          "id": "cascade_crest",
+          "name": "Cascade crest",
+          "definition": "within 0.35 deg longitude of the crest line (interpolated between Hood, Jefferson, the Sisters, Diamond Peak, Crater Lake and McLoughlin) and elevation >= 4000 ft",
+          "grid_points": 10,
+          "thin": false,
+          "extent": {
+            "elev_min_ft": 4131,
+            "elev_mean_ft": 4665,
+            "elev_max_ft": 5535,
+            "lat_range": [
+              42,
+              42.8
+            ],
+            "lon_range": [
+              -122.3,
+              -121.9
+            ]
+          },
+          "points": [
+            [
+              42.8,
+              -122.1,
+              5068
+            ],
+            [
+              42.8,
+              -121.9,
+              4894
+            ],
+            [
+              42.6,
+              -122.3,
+              4507
+            ],
+            [
+              42.6,
+              -122.1,
+              4698
+            ],
+            [
+              42.6,
+              -121.9,
+              4283
+            ],
+            [
+              42.4,
+              -122.3,
+              5000
+            ],
+            [
+              42.4,
+              -122.1,
+              5535
+            ],
+            [
+              42.2,
+              -122.3,
+              4131
+            ],
+            [
+              42.2,
+              -122.1,
+              4317
+            ],
+            [
+              42,
+              -122.1,
+              4214
+            ]
+          ],
+          "days_available": 35,
+          "first_day": "2026-09-23",
+          "last_day": "2026-10-27",
+          "forecast_days": [],
+          "precip": {
+            "windows": [
+              {
+                "days": 1,
+                "days_used": 1,
+                "points_used": 10,
+                "mean_in": 0.127,
+                "mean_mm": 3.2,
+                "min_in": 0.028,
+                "min_mm": 0.7,
+                "max_in": 0.276,
+                "max_mm": 7,
+                "prior_window_mean_in": 0.158,
+                "prior_window_mean_mm": 4,
+                "change_vs_prior_window_in": -0.032,
+                "change_vs_prior_window_mm": -0.8,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 3,
+                "days_used": 3,
+                "points_used": 10,
+                "mean_in": 0.285,
+                "mean_mm": 7.2,
+                "min_in": 0.13,
+                "min_mm": 3.3,
+                "max_in": 0.549,
+                "max_mm": 13.9,
+                "prior_window_mean_in": 0.227,
+                "prior_window_mean_mm": 5.8,
+                "change_vs_prior_window_in": 0.057,
+                "change_vs_prior_window_mm": 1.5,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 7,
+                "days_used": 7,
+                "points_used": 10,
+                "mean_in": 0.512,
+                "mean_mm": 13,
+                "min_in": 0.246,
+                "min_mm": 6.2,
+                "max_in": 0.949,
+                "max_mm": 24.1,
+                "prior_window_mean_in": 0.024,
+                "prior_window_mean_mm": 0.6,
+                "change_vs_prior_window_in": 0.489,
+                "change_vs_prior_window_mm": 12.4,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 14,
+                "days_used": 14,
+                "points_used": 10,
+                "mean_in": 0.536,
+                "mean_mm": 13.6,
+                "min_in": 0.254,
+                "min_mm": 6.5,
+                "max_in": 0.961,
+                "max_mm": 24.4,
+                "prior_window_mean_in": 0.008,
+                "prior_window_mean_mm": 0.2,
+                "change_vs_prior_window_in": 0.528,
+                "change_vs_prior_window_mm": 13.4,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 30,
+                "days_used": 30,
+                "points_used": 10,
+                "mean_in": 0.553,
+                "mean_mm": 14.1,
+                "min_in": 0.254,
+                "min_mm": 6.5,
+                "max_in": 0.997,
+                "max_mm": 25.3,
+                "prior_window_mean_in": null,
+                "prior_window_mean_mm": null,
+                "change_vs_prior_window_in": null,
+                "change_vs_prior_window_mm": null,
+                "forecast_days_in_window": 0
+              }
+            ],
+            "wet_days_last_7_mean": 3.9,
+            "wet_day_threshold_in": 0.01,
+            "days_since_measurable_rain_median": 0,
+            "days_since_measurable_rain_max": 0,
+            "points_with_no_measurable_rain_in_series": 0
+          },
+          "soil_moisture": {
+            "points_with_reading": 10,
+            "points_total": 10,
+            "latest_mean_vwc": 0.2564,
+            "latest_min_vwc": 0.1893,
+            "latest_max_vwc": 0.3982,
+            "trailing_3d_mean_vwc": 0.2437,
+            "value_7d_ago_mean_vwc": 0.168,
+            "change_over_7d_vwc": 0.0884,
+            "value_14d_ago_mean_vwc": 0.1984,
+            "change_over_14d_vwc": 0.058,
+            "deep_7_to_28cm_latest_mean_vwc": 0.2217,
+            "points_at_or_above_field_capacity": 1,
+            "points_at_or_above_abort_floor": 9,
+            "points_below_abort_floor": 1,
+            "pct_at_or_above_field_capacity": 10,
+            "pct_at_or_above_abort_floor": 90,
+            "state": "between_abort_floor_and_field_capacity",
+            "field_capacity_crossing": {
+              "state": "below",
+              "on_date": null,
+              "days_ago": null
+            },
+            "abort_floor_crossing": {
+              "state": "crossed",
+              "on_date": "2026-10-23",
+              "days_ago": 4
+            },
+            "consecutive_days_at_or_above_abort_floor": 5
+          },
+          "air_temp_f": {
+            "trailing_3d_mean_f": 38.6,
+            "min_daily_min_last_7d_f": 23,
+            "max_daily_max_last_7d_f": 68.5,
+            "extremes_basis": "daily minimum and maximum",
+            "change_vs_7d_ago_f": -8.7,
+            "cooling_trend_f_positive_is_cooling": 1.6
+          },
+          "soil_temp_f": {
+            "trailing_3d_mean_f": 36.7,
+            "min_daily_min_last_7d_f": 30.4,
+            "max_daily_max_last_7d_f": 49.4,
+            "extremes_basis": "daily MEAN (the series carries no sub-daily soil extremes), so the real swing is wider",
+            "change_vs_7d_ago_f": -6.2,
+            "cooling_trend_f_positive_is_cooling": 0.9
+          },
+          "previous_run_values": {
+            "precip_7d_in": 0.149,
+            "precip_7d_mm": 3.8,
+            "soil_moisture_latest_mean_vwc": 0.2491,
+            "soil_moisture_trailing_3d_mean_vwc": 0.2536,
+            "air_temp_trailing_3d_mean_f": 38.1,
+            "soil_temp_trailing_3d_mean_f": 34.3
+          },
+          "change_since_previous_run": {
+            "precip_7d_in": 0.363,
+            "precip_7d_mm": 9.2,
+            "soil_moisture_latest_mean_vwc": 0.0073,
+            "soil_moisture_trailing_3d_mean_vwc": -0.0099,
+            "air_temp_trailing_3d_mean_f": 0.5,
+            "soil_temp_trailing_3d_mean_f": 2.4
+          }
+        },
+        {
+          "id": "west_cascades",
+          "name": "West Cascades",
+          "definition": "anything west of the crest line not already claimed above: the wet western slope and its foothills. Deliberately unbounded below in elevation, so that the west side is covered exhaustively and no western point can fall through to a rule meant for the east",
+          "grid_points": 5,
+          "thin": false,
+          "extent": {
+            "elev_min_ft": 2495,
+            "elev_mean_ft": 3153,
+            "elev_max_ft": 3716,
+            "lat_range": [
+              42.4,
+              42.8
+            ],
+            "lon_range": [
+              -122.7,
+              -122.3
+            ]
+          },
+          "points": [
+            [
+              42.8,
+              -122.7,
+              2495
+            ],
+            [
+              42.8,
+              -122.5,
+              3026
+            ],
+            [
+              42.8,
+              -122.3,
+              3716
+            ],
+            [
+              42.6,
+              -122.5,
+              3353
+            ],
+            [
+              42.4,
+              -122.5,
+              3173
+            ]
+          ],
+          "days_available": 35,
+          "first_day": "2026-09-23",
+          "last_day": "2026-10-27",
+          "forecast_days": [],
+          "precip": {
+            "windows": [
+              {
+                "days": 1,
+                "days_used": 1,
+                "points_used": 5,
+                "mean_in": 0.317,
+                "mean_mm": 8,
+                "min_in": 0.283,
+                "min_mm": 7.2,
+                "max_in": 0.363,
+                "max_mm": 9.2,
+                "prior_window_mean_in": 0.309,
+                "prior_window_mean_mm": 7.9,
+                "change_vs_prior_window_in": 0.008,
+                "change_vs_prior_window_mm": 0.2,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 3,
+                "days_used": 3,
+                "points_used": 5,
+                "mean_in": 0.626,
+                "mean_mm": 15.9,
+                "min_in": 0.555,
+                "min_mm": 14.1,
+                "max_in": 0.793,
+                "max_mm": 20.1,
+                "prior_window_mean_in": 0.133,
+                "prior_window_mean_mm": 3.4,
+                "change_vs_prior_window_in": 0.493,
+                "change_vs_prior_window_mm": 12.5,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 7,
+                "days_used": 7,
+                "points_used": 5,
+                "mean_in": 0.759,
+                "mean_mm": 19.3,
+                "min_in": 0.621,
+                "min_mm": 15.8,
+                "max_in": 0.917,
+                "max_mm": 23.3,
+                "prior_window_mean_in": 0.007,
+                "prior_window_mean_mm": 0.2,
+                "change_vs_prior_window_in": 0.752,
+                "change_vs_prior_window_mm": 19.1,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 14,
+                "days_used": 14,
+                "points_used": 5,
+                "mean_in": 0.766,
+                "mean_mm": 19.5,
+                "min_in": 0.625,
+                "min_mm": 15.9,
+                "max_in": 0.925,
+                "max_mm": 23.5,
+                "prior_window_mean_in": 0.014,
+                "prior_window_mean_mm": 0.4,
+                "change_vs_prior_window_in": 0.752,
+                "change_vs_prior_window_mm": 19.1,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 30,
+                "days_used": 30,
+                "points_used": 5,
+                "mean_in": 0.792,
+                "mean_mm": 20.1,
+                "min_in": 0.625,
+                "min_mm": 15.9,
+                "max_in": 0.937,
+                "max_mm": 23.8,
+                "prior_window_mean_in": null,
+                "prior_window_mean_mm": null,
+                "change_vs_prior_window_in": null,
+                "change_vs_prior_window_mm": null,
+                "forecast_days_in_window": 0
+              }
+            ],
+            "wet_days_last_7_mean": 4,
+            "wet_day_threshold_in": 0.01,
+            "days_since_measurable_rain_median": 0,
+            "days_since_measurable_rain_max": 0,
+            "points_with_no_measurable_rain_in_series": 0
+          },
+          "soil_moisture": {
+            "points_with_reading": 5,
+            "points_total": 5,
+            "latest_mean_vwc": 0.3592,
+            "latest_min_vwc": 0.3172,
+            "latest_max_vwc": 0.4215,
+            "trailing_3d_mean_vwc": 0.2979,
+            "value_7d_ago_mean_vwc": 0.2207,
+            "change_over_7d_vwc": 0.1385,
+            "value_14d_ago_mean_vwc": 0.2154,
+            "change_over_14d_vwc": 0.1438,
+            "deep_7_to_28cm_latest_mean_vwc": 0.257,
+            "points_at_or_above_field_capacity": 5,
+            "points_at_or_above_abort_floor": 5,
+            "points_below_abort_floor": 0,
+            "pct_at_or_above_field_capacity": 100,
+            "pct_at_or_above_abort_floor": 100,
+            "state": "at_or_above_field_capacity",
+            "field_capacity_crossing": {
+              "state": "crossed",
+              "on_date": "2026-10-27",
+              "days_ago": 0
+            },
+            "abort_floor_crossing": {
+              "state": "above_since_before_window",
+              "on_date": null,
+              "days_ago": null
+            },
+            "consecutive_days_at_or_above_abort_floor": 35
+          },
+          "air_temp_f": {
+            "trailing_3d_mean_f": 44.1,
+            "min_daily_min_last_7d_f": 27.1,
+            "max_daily_max_last_7d_f": 76.3,
+            "extremes_basis": "daily minimum and maximum",
+            "change_vs_7d_ago_f": -8.2,
+            "cooling_trend_f_positive_is_cooling": 1
+          },
+          "soil_temp_f": {
+            "trailing_3d_mean_f": 43.8,
+            "min_daily_min_last_7d_f": 39,
+            "max_daily_max_last_7d_f": 53.7,
+            "extremes_basis": "daily MEAN (the series carries no sub-daily soil extremes), so the real swing is wider",
+            "change_vs_7d_ago_f": -7.2,
+            "cooling_trend_f_positive_is_cooling": 0.9
+          },
+          "previous_run_values": {
+            "precip_7d_in": 0.195,
+            "precip_7d_mm": 5,
+            "soil_moisture_latest_mean_vwc": 0.2027,
+            "soil_moisture_trailing_3d_mean_vwc": 0.2066,
+            "air_temp_trailing_3d_mean_f": 43.2,
+            "soil_temp_trailing_3d_mean_f": 43.1
+          },
+          "change_since_previous_run": {
+            "precip_7d_in": 0.564,
+            "precip_7d_mm": 14.3,
+            "soil_moisture_latest_mean_vwc": 0.1565,
+            "soil_moisture_trailing_3d_mean_vwc": 0.0913,
+            "air_temp_trailing_3d_mean_f": 0.9,
+            "soil_temp_trailing_3d_mean_f": 0.7
+          }
+        },
+        {
+          "id": "columbia_basin",
+          "name": "Columbia Basin",
+          "definition": "lat >= 45.0, lon >= -121.4 and elevation < 3500 ft: the dry northern lowlands, from the Deschutes mouth east along the Columbia and Umatilla and on into the lower Grande Ronde and Snake canyons",
+          "grid_points": 0,
+          "thin": true,
+          "thin_note": "no weather grid point on classified land fell in this region; nothing can be said about it",
+          "extent": {
+            "elev_min_ft": 0,
+            "elev_mean_ft": 0,
+            "elev_max_ft": 0,
+            "lat_range": [
+              0,
+              0
+            ],
+            "lon_range": [
+              0,
+              0
+            ]
+          },
+          "points": null,
+          "days_available": 0,
+          "first_day": "",
+          "last_day": "",
+          "forecast_days": null,
+          "precip": {
+            "windows": null,
+            "wet_days_last_7_mean": 0,
+            "wet_day_threshold_in": 0.01,
+            "days_since_measurable_rain_median": null,
+            "days_since_measurable_rain_max": null,
+            "points_with_no_measurable_rain_in_series": 0
+          },
+          "soil_moisture": {
+            "points_with_reading": 0,
+            "points_total": 0,
+            "latest_mean_vwc": null,
+            "latest_min_vwc": null,
+            "latest_max_vwc": null,
+            "trailing_3d_mean_vwc": null,
+            "value_7d_ago_mean_vwc": null,
+            "change_over_7d_vwc": null,
+            "value_14d_ago_mean_vwc": null,
+            "change_over_14d_vwc": null,
+            "deep_7_to_28cm_latest_mean_vwc": null,
+            "points_at_or_above_field_capacity": 0,
+            "points_at_or_above_abort_floor": 0,
+            "points_below_abort_floor": 0,
+            "pct_at_or_above_field_capacity": 0,
+            "pct_at_or_above_abort_floor": 0,
+            "state": "unknown",
+            "field_capacity_crossing": {
+              "state": "unknown",
+              "on_date": null,
+              "days_ago": null
+            },
+            "abort_floor_crossing": {
+              "state": "unknown",
+              "on_date": null,
+              "days_ago": null
+            },
+            "consecutive_days_at_or_above_abort_floor": 0
+          },
+          "air_temp_f": {
+            "trailing_3d_mean_f": null,
+            "min_daily_min_last_7d_f": null,
+            "max_daily_max_last_7d_f": null,
+            "extremes_basis": "",
+            "change_vs_7d_ago_f": null,
+            "cooling_trend_f_positive_is_cooling": null
+          },
+          "soil_temp_f": {
+            "trailing_3d_mean_f": null,
+            "min_daily_min_last_7d_f": null,
+            "max_daily_max_last_7d_f": null,
+            "extremes_basis": "",
+            "change_vs_7d_ago_f": null,
+            "cooling_trend_f_positive_is_cooling": null
+          },
+          "previous_run_values": {
+            "precip_7d_in": 0.399,
+            "precip_7d_mm": 10.1,
+            "soil_moisture_latest_mean_vwc": 0.1466,
+            "soil_moisture_trailing_3d_mean_vwc": 0.1743,
+            "air_temp_trailing_3d_mean_f": 45.7,
+            "soil_temp_trailing_3d_mean_f": 46
+          },
+          "change_since_previous_run": {
+            "precip_7d_in": null,
+            "precip_7d_mm": null,
+            "soil_moisture_latest_mean_vwc": null,
+            "soil_moisture_trailing_3d_mean_vwc": null,
+            "air_temp_trailing_3d_mean_f": null,
+            "soil_temp_trailing_3d_mean_f": null
+          }
+        },
+        {
+          "id": "east_cascades",
+          "name": "East Cascades",
+          "definition": "from the crest line to 1.4 deg of longitude east of it: the dry eastern slope and the Deschutes and Klamath plateaus below it. Bounded on BOTH sides -- an eastern-slope rule with no western bound silently collects every western point the rules above missed",
+          "grid_points": 25,
+          "thin": false,
+          "extent": {
+            "elev_min_ft": 3278,
+            "elev_mean_ft": 4799,
+            "elev_max_ft": 6445,
+            "lat_range": [
+              42,
+              42.8
+            ],
+            "lon_range": [
+              -122.3,
+              -120.9
+            ]
+          },
+          "points": [
+            [
+              42.8,
+              -121.7,
+              4613
+            ],
+            [
+              42.8,
+              -121.5,
+              4697
+            ],
+            [
+              42.8,
+              -121.3,
+              5916
+            ],
+            [
+              42.8,
+              -121.1,
+              4988
+            ],
+            [
+              42.8,
+              -120.9,
+              6445
+            ],
+            [
+              42.6,
+              -121.7,
+              4268
+            ],
+            [
+              42.6,
+              -121.5,
+              5204
+            ],
+            [
+              42.6,
+              -121.3,
+              4968
+            ],
+            [
+              42.6,
+              -121.1,
+              5115
+            ],
+            [
+              42.6,
+              -120.9,
+              6208
+            ],
+            [
+              42.4,
+              -121.7,
+              6022
+            ],
+            [
+              42.4,
+              -121.5,
+              5361
+            ],
+            [
+              42.4,
+              -121.3,
+              4406
+            ],
+            [
+              42.4,
+              -121.1,
+              4774
+            ],
+            [
+              42.2,
+              -121.9,
+              4511
+            ],
+            [
+              42.2,
+              -121.7,
+              4205
+            ],
+            [
+              42.2,
+              -121.5,
+              4108
+            ],
+            [
+              42.2,
+              -121.3,
+              4278
+            ],
+            [
+              42.2,
+              -121.1,
+              4804
+            ],
+            [
+              42,
+              -122.3,
+              3278
+            ],
+            [
+              42,
+              -121.9,
+              4180
+            ],
+            [
+              42,
+              -121.7,
+              4084
+            ],
+            [
+              42,
+              -121.5,
+              4047
+            ],
+            [
+              42,
+              -121.3,
+              4954
+            ],
+            [
+              42,
+              -121.1,
+              4550
+            ]
+          ],
+          "days_available": 35,
+          "first_day": "2026-09-23",
+          "last_day": "2026-10-27",
+          "forecast_days": [],
+          "precip": {
+            "windows": [
+              {
+                "days": 1,
+                "days_used": 1,
+                "points_used": 25,
+                "mean_in": 0.068,
+                "mean_mm": 1.7,
+                "min_in": 0.012,
+                "min_mm": 0.3,
+                "max_in": 0.115,
+                "max_mm": 2.9,
+                "prior_window_mean_in": 0.112,
+                "prior_window_mean_mm": 2.8,
+                "change_vs_prior_window_in": -0.044,
+                "change_vs_prior_window_mm": -1.1,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 3,
+                "days_used": 3,
+                "points_used": 25,
+                "mean_in": 0.18,
+                "mean_mm": 4.6,
+                "min_in": 0.084,
+                "min_mm": 2.1,
+                "max_in": 0.308,
+                "max_mm": 7.8,
+                "prior_window_mean_in": 0.26,
+                "prior_window_mean_mm": 6.6,
+                "change_vs_prior_window_in": -0.08,
+                "change_vs_prior_window_mm": -2,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 7,
+                "days_used": 7,
+                "points_used": 25,
+                "mean_in": 0.44,
+                "mean_mm": 11.2,
+                "min_in": 0.294,
+                "min_mm": 7.5,
+                "max_in": 0.664,
+                "max_mm": 16.9,
+                "prior_window_mean_in": 0.01,
+                "prior_window_mean_mm": 0.3,
+                "change_vs_prior_window_in": 0.43,
+                "change_vs_prior_window_mm": 10.9,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 14,
+                "days_used": 14,
+                "points_used": 25,
+                "mean_in": 0.451,
+                "mean_mm": 11.4,
+                "min_in": 0.294,
+                "min_mm": 7.5,
+                "max_in": 0.664,
+                "max_mm": 16.9,
+                "prior_window_mean_in": 0.001,
+                "prior_window_mean_mm": 0,
+                "change_vs_prior_window_in": 0.449,
+                "change_vs_prior_window_mm": 11.4,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 30,
+                "days_used": 30,
+                "points_used": 25,
+                "mean_in": 0.452,
+                "mean_mm": 11.5,
+                "min_in": 0.294,
+                "min_mm": 7.5,
+                "max_in": 0.672,
+                "max_mm": 17.1,
+                "prior_window_mean_in": null,
+                "prior_window_mean_mm": null,
+                "change_vs_prior_window_in": null,
+                "change_vs_prior_window_mm": null,
+                "forecast_days_in_window": 0
+              }
+            ],
+            "wet_days_last_7_mean": 4,
+            "wet_day_threshold_in": 0.01,
+            "days_since_measurable_rain_median": 0,
+            "days_since_measurable_rain_max": 0,
+            "points_with_no_measurable_rain_in_series": 0
+          },
+          "soil_moisture": {
+            "points_with_reading": 25,
+            "points_total": 25,
+            "latest_mean_vwc": 0.1861,
+            "latest_min_vwc": 0.1391,
+            "latest_max_vwc": 0.3787,
+            "trailing_3d_mean_vwc": 0.1815,
+            "value_7d_ago_mean_vwc": 0.0918,
+            "change_over_7d_vwc": 0.0943,
+            "value_14d_ago_mean_vwc": 0.1195,
+            "change_over_14d_vwc": 0.0666,
+            "deep_7_to_28cm_latest_mean_vwc": 0.1629,
+            "points_at_or_above_field_capacity": 1,
+            "points_at_or_above_abort_floor": 5,
+            "points_below_abort_floor": 20,
+            "pct_at_or_above_field_capacity": 4,
+            "pct_at_or_above_abort_floor": 20,
+            "state": "below_abort_floor",
+            "field_capacity_crossing": {
+              "state": "below",
+              "on_date": null,
+              "days_ago": null
+            },
+            "abort_floor_crossing": {
+              "state": "below",
+              "on_date": null,
+              "days_ago": null
+            },
+            "consecutive_days_at_or_above_abort_floor": 0
+          },
+          "air_temp_f": {
+            "trailing_3d_mean_f": 39,
+            "min_daily_min_last_7d_f": 18.8,
+            "max_daily_max_last_7d_f": 72.4,
+            "extremes_basis": "daily minimum and maximum",
+            "change_vs_7d_ago_f": -10.2,
+            "cooling_trend_f_positive_is_cooling": -0.1
+          },
+          "soil_temp_f": {
+            "trailing_3d_mean_f": 37.5,
+            "min_daily_min_last_7d_f": 30,
+            "max_daily_max_last_7d_f": 55.2,
+            "extremes_basis": "daily MEAN (the series carries no sub-daily soil extremes), so the real swing is wider",
+            "change_vs_7d_ago_f": -8.2,
+            "cooling_trend_f_positive_is_cooling": 0.9
+          },
+          "previous_run_values": {
+            "precip_7d_in": 0.184,
+            "precip_7d_mm": 4.7,
+            "soil_moisture_latest_mean_vwc": 0.1361,
+            "soil_moisture_trailing_3d_mean_vwc": 0.1529,
+            "air_temp_trailing_3d_mean_f": 39.8,
+            "soil_temp_trailing_3d_mean_f": 39
+          },
+          "change_since_previous_run": {
+            "precip_7d_in": 0.256,
+            "precip_7d_mm": 6.5,
+            "soil_moisture_latest_mean_vwc": 0.05,
+            "soil_moisture_trailing_3d_mean_vwc": 0.0286,
+            "air_temp_trailing_3d_mean_f": -0.8,
+            "soil_temp_trailing_3d_mean_f": -1.5
+          }
+        },
+        {
+          "id": "blue_mountains",
+          "name": "Blue Mountains",
+          "definition": "lat >= 44.2, lon >= -119.5 and elevation >= 3500 ft: the Blue, Wallowa, Elkhorn and Strawberry ranges",
+          "grid_points": 0,
+          "thin": true,
+          "thin_note": "no weather grid point on classified land fell in this region; nothing can be said about it",
+          "extent": {
+            "elev_min_ft": 0,
+            "elev_mean_ft": 0,
+            "elev_max_ft": 0,
+            "lat_range": [
+              0,
+              0
+            ],
+            "lon_range": [
+              0,
+              0
+            ]
+          },
+          "points": null,
+          "days_available": 0,
+          "first_day": "",
+          "last_day": "",
+          "forecast_days": null,
+          "precip": {
+            "windows": null,
+            "wet_days_last_7_mean": 0,
+            "wet_day_threshold_in": 0.01,
+            "days_since_measurable_rain_median": null,
+            "days_since_measurable_rain_max": null,
+            "points_with_no_measurable_rain_in_series": 0
+          },
+          "soil_moisture": {
+            "points_with_reading": 0,
+            "points_total": 0,
+            "latest_mean_vwc": null,
+            "latest_min_vwc": null,
+            "latest_max_vwc": null,
+            "trailing_3d_mean_vwc": null,
+            "value_7d_ago_mean_vwc": null,
+            "change_over_7d_vwc": null,
+            "value_14d_ago_mean_vwc": null,
+            "change_over_14d_vwc": null,
+            "deep_7_to_28cm_latest_mean_vwc": null,
+            "points_at_or_above_field_capacity": 0,
+            "points_at_or_above_abort_floor": 0,
+            "points_below_abort_floor": 0,
+            "pct_at_or_above_field_capacity": 0,
+            "pct_at_or_above_abort_floor": 0,
+            "state": "unknown",
+            "field_capacity_crossing": {
+              "state": "unknown",
+              "on_date": null,
+              "days_ago": null
+            },
+            "abort_floor_crossing": {
+              "state": "unknown",
+              "on_date": null,
+              "days_ago": null
+            },
+            "consecutive_days_at_or_above_abort_floor": 0
+          },
+          "air_temp_f": {
+            "trailing_3d_mean_f": null,
+            "min_daily_min_last_7d_f": null,
+            "max_daily_max_last_7d_f": null,
+            "extremes_basis": "",
+            "change_vs_7d_ago_f": null,
+            "cooling_trend_f_positive_is_cooling": null
+          },
+          "soil_temp_f": {
+            "trailing_3d_mean_f": null,
+            "min_daily_min_last_7d_f": null,
+            "max_daily_max_last_7d_f": null,
+            "extremes_basis": "",
+            "change_vs_7d_ago_f": null,
+            "cooling_trend_f_positive_is_cooling": null
+          },
+          "previous_run_values": {
+            "precip_7d_in": 0.701,
+            "precip_7d_mm": 17.8,
+            "soil_moisture_latest_mean_vwc": 0.2981,
+            "soil_moisture_trailing_3d_mean_vwc": 0.3199,
+            "air_temp_trailing_3d_mean_f": 37.3,
+            "soil_temp_trailing_3d_mean_f": 37.1
+          },
+          "change_since_previous_run": {
+            "precip_7d_in": null,
+            "precip_7d_mm": null,
+            "soil_moisture_latest_mean_vwc": null,
+            "soil_moisture_trailing_3d_mean_vwc": null,
+            "air_temp_trailing_3d_mean_f": null,
+            "soil_temp_trailing_3d_mean_f": null
+          }
+        },
+        {
+          "id": "high_desert",
+          "name": "High Desert",
+          "definition": "everything else in the state: the Basin and Range and Owyhee country of the south-east",
+          "grid_points": 96,
+          "thin": false,
+          "extent": {
+            "elev_min_ft": 3763,
+            "elev_mean_ft": 5179,
+            "elev_max_ft": 7311,
+            "lat_range": [
+              42,
+              42.8
+            ],
+            "lon_range": [
+              -120.9,
+              -117.1
+            ]
+          },
+          "points": [
+            [
+              42.8,
+              -120.7,
+              4150
+            ],
+            [
+              42.8,
+              -120.5,
+              4881
+            ],
+            [
+              42.8,
+              -120.3,
+              4821
+            ],
+            [
+              42.8,
+              -120.1,
+              4697
+            ],
+            [
+              42.8,
+              -119.9,
+              4985
+            ],
+            [
+              42.8,
+              -119.7,
+              5045
+            ],
+            [
+              42.8,
+              -119.5,
+              5040
+            ],
+            [
+              42.8,
+              -119.3,
+              4791
+            ],
+            [
+              42.8,
+              -119.1,
+              4632
+            ],
+            [
+              42.8,
+              -118.9,
+              5173
+            ],
+            [
+              42.8,
+              -118.7,
+              6313
+            ],
+            [
+              42.8,
+              -118.5,
+              7311
+            ],
+            [
+              42.8,
+              -118.3,
+              4286
+            ],
+            [
+              42.8,
+              -118.1,
+              5578
+            ],
+            [
+              42.8,
+              -117.9,
+              4122
+            ],
+            [
+              42.8,
+              -117.7,
+              3763
+            ],
+            [
+              42.8,
+              -117.5,
+              3955
+            ],
+            [
+              42.6,
+              -120.7,
+              6712
+            ],
+            [
+              42.6,
+              -120.5,
+              4454
+            ],
+            [
+              42.6,
+              -120.3,
+              5097
+            ],
+            [
+              42.6,
+              -120.1,
+              5236
+            ],
+            [
+              42.6,
+              -119.9,
+              4843
+            ],
+            [
+              42.6,
+              -119.7,
+              4469
+            ],
+            [
+              42.6,
+              -119.5,
+              5202
+            ],
+            [
+              42.6,
+              -119.3,
+              4888
+            ],
+            [
+              42.6,
+              -119.1,
+              4551
+            ],
+            [
+              42.6,
+              -118.9,
+              5524
+            ],
+            [
+              42.6,
+              -118.7,
+              5872
+            ],
+            [
+              42.6,
+              -118.5,
+              4072
+            ],
+            [
+              42.6,
+              -118.3,
+              4802
+            ],
+            [
+              42.6,
+              -118.1,
+              4097
+            ],
+            [
+              42.6,
+              -117.9,
+              3980
+            ],
+            [
+              42.6,
+              -117.7,
+              3962
+            ],
+            [
+              42.6,
+              -117.5,
+              4273
+            ],
+            [
+              42.6,
+              -117.3,
+              4803
+            ],
+            [
+              42.6,
+              -117.1,
+              4861
+            ],
+            [
+              42.4,
+              -120.9,
+              5003
+            ],
+            [
+              42.4,
+              -120.7,
+              6351
+            ],
+            [
+              42.4,
+              -120.5,
+              6721
+            ],
+            [
+              42.4,
+              -120.3,
+              4628
+            ],
+            [
+              42.4,
+              -120.1,
+              5780
+            ],
+            [
+              42.4,
+              -119.9,
+              4483
+            ],
+            [
+              42.4,
+              -119.7,
+              5952
+            ],
+            [
+              42.4,
+              -119.5,
+              5289
+            ],
+            [
+              42.4,
+              -119.3,
+              5869
+            ],
+            [
+              42.4,
+              -119.1,
+              5059
+            ],
+            [
+              42.4,
+              -118.9,
+              4559
+            ],
+            [
+              42.4,
+              -118.7,
+              6301
+            ],
+            [
+              42.4,
+              -118.5,
+              4026
+            ],
+            [
+              42.4,
+              -118.3,
+              4222
+            ],
+            [
+              42.4,
+              -118.1,
+              4448
+            ],
+            [
+              42.4,
+              -117.9,
+              5010
+            ],
+            [
+              42.4,
+              -117.7,
+              4846
+            ],
+            [
+              42.4,
+              -117.5,
+              5209
+            ],
+            [
+              42.4,
+              -117.3,
+              5098
+            ],
+            [
+              42.4,
+              -117.1,
+              5067
+            ],
+            [
+              42.2,
+              -120.9,
+              5567
+            ],
+            [
+              42.2,
+              -120.7,
+              4922
+            ],
+            [
+              42.2,
+              -120.5,
+              4903
+            ],
+            [
+              42.2,
+              -120.3,
+              5597
+            ],
+            [
+              42.2,
+              -120.1,
+              5632
+            ],
+            [
+              42.2,
+              -119.9,
+              4902
+            ],
+            [
+              42.2,
+              -119.7,
+              5618
+            ],
+            [
+              42.2,
+              -119.5,
+              5206
+            ],
+            [
+              42.2,
+              -119.3,
+              5808
+            ],
+            [
+              42.2,
+              -119.1,
+              5320
+            ],
+            [
+              42.2,
+              -118.9,
+              5220
+            ],
+            [
+              42.2,
+              -118.7,
+              5210
+            ],
+            [
+              42.2,
+              -118.5,
+              4634
+            ],
+            [
+              42.2,
+              -118.3,
+              4985
+            ],
+            [
+              42.2,
+              -118.1,
+              6033
+            ],
+            [
+              42.2,
+              -117.9,
+              4963
+            ],
+            [
+              42.2,
+              -117.7,
+              5700
+            ],
+            [
+              42.2,
+              -117.5,
+              6012
+            ],
+            [
+              42.2,
+              -117.3,
+              5576
+            ],
+            [
+              42.2,
+              -117.1,
+              5336
+            ],
+            [
+              42,
+              -120.9,
+              5390
+            ],
+            [
+              42,
+              -120.7,
+              5851
+            ],
+            [
+              42,
+              -120.5,
+              4714
+            ],
+            [
+              42,
+              -120.3,
+              4804
+            ],
+            [
+              42,
+              -120.1,
+              6261
+            ],
+            [
+              42,
+              -119.9,
+              5615
+            ],
+            [
+              42,
+              -119.7,
+              6624
+            ],
+            [
+              42,
+              -119.5,
+              5238
+            ],
+            [
+              42,
+              -119.3,
+              5948
+            ],
+            [
+              42,
+              -119.1,
+              5988
+            ],
+            [
+              42,
+              -118.9,
+              5064
+            ],
+            [
+              42,
+              -118.7,
+              5718
+            ],
+            [
+              42,
+              -118.5,
+              4718
+            ],
+            [
+              42,
+              -118.3,
+              7138
+            ],
+            [
+              42,
+              -118.1,
+              5411
+            ],
+            [
+              42,
+              -117.9,
+              5049
+            ],
+            [
+              42,
+              -117.7,
+              4514
+            ],
+            [
+              42,
+              -117.5,
+              5311
+            ],
+            [
+              42,
+              -117.3,
+              6060
+            ],
+            [
+              42,
+              -117.1,
+              5448
+            ]
+          ],
+          "days_available": 35,
+          "first_day": "2026-09-23",
+          "last_day": "2026-10-27",
+          "forecast_days": [],
+          "precip": {
+            "windows": [
+              {
+                "days": 1,
+                "days_used": 1,
+                "points_used": 96,
+                "mean_in": 0.032,
+                "mean_mm": 0.8,
+                "min_in": 0,
+                "min_mm": 0,
+                "max_in": 0.091,
+                "max_mm": 2.3,
+                "prior_window_mean_in": 0.103,
+                "prior_window_mean_mm": 2.6,
+                "change_vs_prior_window_in": -0.071,
+                "change_vs_prior_window_mm": -1.8,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 3,
+                "days_used": 3,
+                "points_used": 96,
+                "mean_in": 0.136,
+                "mean_mm": 3.4,
+                "min_in": 0.02,
+                "min_mm": 0.5,
+                "max_in": 0.442,
+                "max_mm": 11.2,
+                "prior_window_mean_in": 0.659,
+                "prior_window_mean_mm": 16.7,
+                "change_vs_prior_window_in": -0.523,
+                "change_vs_prior_window_mm": -13.3,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 7,
+                "days_used": 7,
+                "points_used": 96,
+                "mean_in": 0.796,
+                "mean_mm": 20.2,
+                "min_in": 0.124,
+                "min_mm": 3.1,
+                "max_in": 1.923,
+                "max_mm": 48.8,
+                "prior_window_mean_in": 0,
+                "prior_window_mean_mm": 0,
+                "change_vs_prior_window_in": 0.796,
+                "change_vs_prior_window_mm": 20.2,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 14,
+                "days_used": 14,
+                "points_used": 96,
+                "mean_in": 0.796,
+                "mean_mm": 20.2,
+                "min_in": 0.124,
+                "min_mm": 3.1,
+                "max_in": 1.923,
+                "max_mm": 48.8,
+                "prior_window_mean_in": 0.046,
+                "prior_window_mean_mm": 1.2,
+                "change_vs_prior_window_in": 0.75,
+                "change_vs_prior_window_mm": 19,
+                "forecast_days_in_window": 0
+              },
+              {
+                "days": 30,
+                "days_used": 30,
+                "points_used": 96,
+                "mean_in": 0.865,
+                "mean_mm": 22,
+                "min_in": 0.204,
+                "min_mm": 5.2,
+                "max_in": 1.987,
+                "max_mm": 50.5,
+                "prior_window_mean_in": null,
+                "prior_window_mean_mm": null,
+                "change_vs_prior_window_in": null,
+                "change_vs_prior_window_mm": null,
+                "forecast_days_in_window": 0
+              }
+            ],
+            "wet_days_last_7_mean": 3.88,
+            "wet_day_threshold_in": 0.01,
+            "days_since_measurable_rain_median": 0,
+            "days_since_measurable_rain_max": 1,
+            "points_with_no_measurable_rain_in_series": 0
+          },
+          "soil_moisture": {
+            "points_with_reading": 96,
+            "points_total": 96,
+            "latest_mean_vwc": 0.1661,
+            "latest_min_vwc": 0.0231,
+            "latest_max_vwc": 0.4117,
+            "trailing_3d_mean_vwc": 0.1804,
+            "value_7d_ago_mean_vwc": 0.0589,
+            "change_over_7d_vwc": 0.1072,
+            "value_14d_ago_mean_vwc": 0.0713,
+            "change_over_14d_vwc": 0.0948,
+            "deep_7_to_28cm_latest_mean_vwc": 0.1457,
+            "points_at_or_above_field_capacity": 9,
+            "points_at_or_above_abort_floor": 36,
+            "points_below_abort_floor": 60,
+            "pct_at_or_above_field_capacity": 9.4,
+            "pct_at_or_above_abort_floor": 37.5,
+            "state": "below_abort_floor",
+            "field_capacity_crossing": {
+              "state": "below",
+              "on_date": null,
+              "days_ago": null
+            },
+            "abort_floor_crossing": {
+              "state": "below",
+              "on_date": null,
+              "days_ago": null
+            },
+            "consecutive_days_at_or_above_abort_floor": 0
+          },
+          "air_temp_f": {
+            "trailing_3d_mean_f": 39.9,
+            "min_daily_min_last_7d_f": 18.1,
+            "max_daily_max_last_7d_f": 72,
+            "extremes_basis": "daily minimum and maximum",
+            "change_vs_7d_ago_f": -14,
+            "cooling_trend_f_positive_is_cooling": -1.7
+          },
+          "soil_temp_f": {
+            "trailing_3d_mean_f": 39.2,
+            "min_daily_min_last_7d_f": 28.4,
+            "max_daily_max_last_7d_f": 60.7,
+            "extremes_basis": "daily MEAN (the series carries no sub-daily soil extremes), so the real swing is wider",
+            "change_vs_7d_ago_f": -13,
+            "cooling_trend_f_positive_is_cooling": 1.7
+          },
+          "previous_run_values": {
+            "precip_7d_in": 0.544,
+            "precip_7d_mm": 13.8,
+            "soil_moisture_latest_mean_vwc": 0.1989,
+            "soil_moisture_trailing_3d_mean_vwc": 0.2175,
+            "air_temp_trailing_3d_mean_f": 39.5,
+            "soil_temp_trailing_3d_mean_f": 41
+          },
+          "change_since_previous_run": {
+            "precip_7d_in": 0.252,
+            "precip_7d_mm": 6.4,
+            "soil_moisture_latest_mean_vwc": -0.0328,
+            "soil_moisture_trailing_3d_mean_vwc": -0.0371,
+            "air_temp_trailing_3d_mean_f": 0.4,
+            "soil_temp_trailing_3d_mean_f": -1.8
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "land_cover_present": true,
+      "land_cover_coverage_pct": 95.67476657194224,
+      "forest_cells_pct": 43.04003103556967,
+      "forest_threshold": 0.3,
+      "elevation_points": 34400000,
+      "elevation_source": "usgs_3dep_1_3_arcsec_local_cell_means",
+      "elevation_step_deg": 0.001,
+      "elevation_measured_pct": 100,
+      "terrain_cache_version": 7,
+      "ground_mask_pixels_off_land": 317966,
+      "ground_mask_ground_pct": 94.96861026371008
+    },
+    "model_variant": {
+      "lapse_reference": "cell",
+      "lapse_soil": false,
+      "habitat_penalty": 0,
+      "habitat_ramp": 0,
+      "temp_shoulder_f": 0,
+      "moisture_grade": 0,
+      "trend_continuous": false,
+      "forest_threshold": 0.3,
+      "paint_unassessed": false,
+      "terrain_retention": 0,
+      "terrain_baseline": 0,
+      "cell_elevation_interp": "bilinear",
+      "series_interp": "bilinear",
+      "weather_step_deg": 0.2
+    },
+    "code": {
+      "revision": "e12977841a370e6b7f3fd930169189959358af6b",
+      "dirty": true,
+      "revision_describes_module": false,
+      "source_digest": "",
+      "source_files_hashed": 0,
+      "digest_note": "could not locate the module root from the working directory (no go.mod above E:\\); no source digest was computed and this manifest cannot identify its own build",
+      "renderer": "cmd/render",
+      "go_version": "go1.26.3"
+    },
+    "score_bands": null,
+    "species": [
+      {
+        "id": "craterellus_calicornucopioides",
+        "common_name": "Black Trumpet",
+        "scientific_name": "Craterellus calicornucopioides",
+        "model": "timeline",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 137741,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.4271113426825423,
+        "painted_p95": 0.7156924249562293,
+        "max_score": 0.8492468337826176,
+        "file": "out/2026-10-27/oregon_craterellus_calicornucopioides_2026-10-27.png",
+        "sha256": "0974a47241095b4e0f09ff3ffe055370972fa3e1bf74d61685b80db1da15f7e8",
+        "overlay_file": "out/2026-10-27/oregon_craterellus_calicornucopioides_2026-10-27.overlay.png",
+        "overlay_sha256": "412b05ce4ee999f40df38b2e43519f11f5997332cd15a74767372520c40e5978",
+        "overlay_pixels": 137741
+      },
+      {
+        "id": "lactarius_rubidus",
+        "common_name": "Candy Cap",
+        "scientific_name": "Lactarius rubidus",
+        "model": "timeline",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 172459,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.41908083715132594,
+        "painted_p95": 0.7086750083434011,
+        "max_score": 0.8495128189155106,
+        "file": "out/2026-10-27/oregon_lactarius_rubidus_2026-10-27.png",
+        "sha256": "7948071ae07e2e27d702acf53f56464bb15277d09cb24eb486c54eb8a20cf7f5",
+        "overlay_file": "out/2026-10-27/oregon_lactarius_rubidus_2026-10-27.overlay.png",
+        "overlay_sha256": "b3dc0ef2b8547ed7ba8c8bb02e097336566c5d5ce0ce8995f5b509e45064110d",
+        "overlay_pixels": 172459
+      },
+      {
+        "id": "sparassis_radicata",
+        "common_name": "Cauliflower Mushroom",
+        "scientific_name": "Sparassis radicata",
+        "model": "snapshot",
+        "fallback_reason": "parasitic substrate (single-organism timeline measured worse; the host coupling is applied in ScoreSite instead)",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 230292,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.21843281328092296,
+        "painted_p95": 0.5434141698837845,
+        "max_score": 0.690491229912395,
+        "file": "out/2026-10-27/oregon_sparassis_radicata_2026-10-27.png",
+        "sha256": "79e8f2fc0b14dfe09769ad676163ba761352aefe73bd41e5053e18cbeefb651b",
+        "overlay_file": "out/2026-10-27/oregon_sparassis_radicata_2026-10-27.overlay.png",
+        "overlay_sha256": "f1969626226bda7f93dc488241622a47509b8447b31590032bc15ad0cbaa8ca1",
+        "overlay_pixels": 230292
+      },
+      {
+        "id": "cantharellus_cibarius",
+        "common_name": "Golden Chanterelle",
+        "scientific_name": "Cantharellus formosus",
+        "model": "timeline",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 254631,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.4004013684748627,
+        "painted_p95": 0.6565948297222477,
+        "max_score": 0.781244039328598,
+        "file": "out/2026-10-27/oregon_cantharellus_cibarius_2026-10-27.png",
+        "sha256": "84c6252afacfc359d667f6a0f4fc192298e65070527acdfb53175b3fe99dc1f4",
+        "overlay_file": "out/2026-10-27/oregon_cantharellus_cibarius_2026-10-27.overlay.png",
+        "overlay_sha256": "cb9304fa7b91d91d5f85815460ab0c99f55a4b967a9929eddf7eac5cebafb572",
+        "overlay_pixels": 254631
+      },
+      {
+        "id": "laetiporus_conifericola",
+        "common_name": "Chicken of the Woods",
+        "scientific_name": "Laetiporus conifericola",
+        "model": "snapshot",
+        "fallback_reason": "parasitic substrate (single-organism timeline measured worse; the host coupling is applied in ScoreSite instead)",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 25861,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.0782588925644167,
+        "painted_p95": 0.1558316516555139,
+        "max_score": 0.23636676236322873,
+        "file": "out/2026-10-27/oregon_laetiporus_conifericola_2026-10-27.png",
+        "sha256": "a6fc5cdb3abb98d27f49e1e3c88994a445ac9a679705ee55ccd51ba02d95a5ed",
+        "overlay_file": "out/2026-10-27/oregon_laetiporus_conifericola_2026-10-27.overlay.png",
+        "overlay_sha256": "4b62a78999bcff59ca7372b4cf0b0d528d8810f50753ae286e79806150c2bad0",
+        "overlay_pixels": 25861
+      },
+      {
+        "id": "hydnum_repandum",
+        "common_name": "Hedgehog Mushroom",
+        "scientific_name": "Hydnum repandum",
+        "model": "timeline",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 224065,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.39857665790981583,
+        "painted_p95": 0.7136913339014196,
+        "max_score": 0.8496680161468511,
+        "file": "out/2026-10-27/oregon_hydnum_repandum_2026-10-27.png",
+        "sha256": "86dac71cee606becc83d5462487b7c486f45617a158d21cc68890211b3acdf3e",
+        "overlay_file": "out/2026-10-27/oregon_hydnum_repandum_2026-10-27.overlay.png",
+        "overlay_sha256": "13f2ded5ce2859e5e4f309c8d39e416249f1dceb33fbdd66e9be17fff8c8e661",
+        "overlay_pixels": 224065
+      },
+      {
+        "id": "hericium_abietis",
+        "common_name": "Lion's Mane",
+        "scientific_name": "Hericium abietis",
+        "model": "timeline",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 398453,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.19989767817729737,
+        "painted_p95": 0.6046049790587795,
+        "max_score": 0.8478678056361179,
+        "file": "out/2026-10-27/oregon_hericium_abietis_2026-10-27.png",
+        "sha256": "4f20335404b098b39338ac696e25c9dae3bcd74c094e05a5622bc2c8ea001294",
+        "overlay_file": "out/2026-10-27/oregon_hericium_abietis_2026-10-27.overlay.png",
+        "overlay_sha256": "7bd17c0ade8e84b55898e6d11a721b51531f094f5a4b6a58ea7cfdaa95926db8",
+        "overlay_pixels": 398453
+      },
+      {
+        "id": "hypomyces_lactifluorum",
+        "common_name": "Lobster Mushroom",
+        "scientific_name": "Hypomyces lactifluorum",
+        "model": "snapshot",
+        "fallback_reason": "parasitic substrate (single-organism timeline measured worse; the host coupling is applied in ScoreSite instead)",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 203432,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.15574060851557261,
+        "painted_p95": 0.3840633387068373,
+        "max_score": 0.5480840345012358,
+        "file": "out/2026-10-27/oregon_hypomyces_lactifluorum_2026-10-27.png",
+        "sha256": "140da74799b2414bfe710cc88f064db750290988b72f2da91792d8904b5d2403",
+        "overlay_file": "out/2026-10-27/oregon_hypomyces_lactifluorum_2026-10-27.overlay.png",
+        "overlay_sha256": "797ce08c545044d8d0a6b09e4ec729b474ea085292582e750859e7dbcf656508",
+        "overlay_pixels": 203432
+      },
+      {
+        "id": "tricholoma_murrillianum",
+        "common_name": "Pacific Matsutake",
+        "scientific_name": "Tricholoma murrillianum",
+        "model": "timeline",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 169499,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.3270618397621966,
+        "painted_p95": 0.6252168836259395,
+        "max_score": 0.8399167778569866,
+        "file": "out/2026-10-27/oregon_tricholoma_murrillianum_2026-10-27.png",
+        "sha256": "5cdb297189e2e146caf02802b49abc580555206062d7c239f738a207c04c5647",
+        "overlay_file": "out/2026-10-27/oregon_tricholoma_murrillianum_2026-10-27.overlay.png",
+        "overlay_sha256": "0d9ca4f20ffa17b9b0080f6b756c19b638cc7ec3f1367a192c2f0827355f2286",
+        "overlay_pixels": 169499
+      },
+      {
+        "id": "morchella_importuna",
+        "common_name": "Black Morel",
+        "scientific_name": "Morchella importuna",
+        "model": "timeline",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 345176,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.1921104849524879,
+        "painted_p95": 0.5157183041930101,
+        "max_score": 0.8097318615344128,
+        "file": "out/2026-10-27/oregon_morchella_importuna_2026-10-27.png",
+        "sha256": "021f8f39cb808f77c334a53da3a53b988ca6f756d4dcc0ed6e275e3280eda27a",
+        "overlay_file": "out/2026-10-27/oregon_morchella_importuna_2026-10-27.overlay.png",
+        "overlay_sha256": "f2e4c5e969837c6b4b3e0ca409fb3d50638c1abdba640f13a8161f9438f912a9",
+        "overlay_pixels": 345176
+      },
+      {
+        "id": "pleurotus_ostreatus",
+        "common_name": "Oyster Mushroom",
+        "scientific_name": "Pleurotus ostreatus",
+        "model": "timeline",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 472371,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.153527236120731,
+        "painted_p95": 0.4940607314080011,
+        "max_score": 0.7342367900488238,
+        "file": "out/2026-10-27/oregon_pleurotus_ostreatus_2026-10-27.png",
+        "sha256": "35fba011e4fad6d092e1d5c78b98e8a1b0deeb4c1338d207cfddeba1065e84fe",
+        "overlay_file": "out/2026-10-27/oregon_pleurotus_ostreatus_2026-10-27.overlay.png",
+        "overlay_sha256": "2869fd0cc6c71e2f6e491e150b3e2e59d1b4966f78e8b60d7907251c9129a65d",
+        "overlay_pixels": 472371
+      },
+      {
+        "id": "gomphus_clavatus",
+        "common_name": "Pig's Ears",
+        "scientific_name": "Gomphus clavatus",
+        "model": "timeline",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 164888,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.2694604326248733,
+        "painted_p95": 0.603852237556516,
+        "max_score": 0.846790708634091,
+        "file": "out/2026-10-27/oregon_gomphus_clavatus_2026-10-27.png",
+        "sha256": "1ff4b02cc30949d95635b0106657a413612f09a8228871549d99551bfd340ed9",
+        "overlay_file": "out/2026-10-27/oregon_gomphus_clavatus_2026-10-27.overlay.png",
+        "overlay_sha256": "1f3d8d7bbe12e1d0b31c8b5ae3469f863bcd375240ec3aaf2224714e5d9bc4b3",
+        "overlay_pixels": 164888
+      },
+      {
+        "id": "boletus_edulis",
+        "common_name": "Porcini / King Bolete",
+        "scientific_name": "Boletus edulis",
+        "model": "timeline",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 99804,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.14514522788381068,
+        "painted_p95": 0.36922676778090424,
+        "max_score": 0.6563590692267797,
+        "file": "out/2026-10-27/oregon_boletus_edulis_2026-10-27.png",
+        "sha256": "b68b5a6edaeafff6ab26adb94df76715a27e58f8460f5c55dca7cd2db23957a6",
+        "overlay_file": "out/2026-10-27/oregon_boletus_edulis_2026-10-27.overlay.png",
+        "overlay_sha256": "b34f221d30e09ebbee5ff64c2850d45b02215c753c603cbc05811f5679f6be9d",
+        "overlay_pixels": 99804
+      },
+      {
+        "id": "coprinus_comatus",
+        "common_name": "Shaggy Mane",
+        "scientific_name": "Coprinus comatus",
+        "model": "timeline",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 542948,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.1507161737592534,
+        "painted_p95": 0.5232914161478066,
+        "max_score": 0.8050365048650738,
+        "file": "out/2026-10-27/oregon_coprinus_comatus_2026-10-27.png",
+        "sha256": "8c6bcfa8604ef103d59d7ab7d7429ec05586489a50ed266ae36f60c15c2c003b",
+        "overlay_file": "out/2026-10-27/oregon_coprinus_comatus_2026-10-27.overlay.png",
+        "overlay_sha256": "4b3c57437622c1ab82267f1b13d9179f2657c0e3957211a09d15c2883c565711",
+        "overlay_pixels": 542948
+      },
+      {
+        "id": "boletus_rex_veris",
+        "common_name": "Spring King Bolete",
+        "scientific_name": "Boletus rex-veris",
+        "model": "timeline",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 103938,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.1541007525793141,
+        "painted_p95": 0.46490320725956485,
+        "max_score": 0.7231891514423445,
+        "file": "out/2026-10-27/oregon_boletus_rex_veris_2026-10-27.png",
+        "sha256": "198d96f19e2217eee612ece6a56dd7fa150d5d2080deb56da60b34db261b3a1d",
+        "overlay_file": "out/2026-10-27/oregon_boletus_rex_veris_2026-10-27.overlay.png",
+        "overlay_sha256": "098bcf8a3dc1cae58e52e14847e8bfd2be3df3e95dc8a8454f30138c626df1db",
+        "overlay_pixels": 103938
+      },
+      {
+        "id": "cantharellus_subalbidus",
+        "common_name": "White Chanterelle",
+        "scientific_name": "Cantharellus subalbidus",
+        "model": "timeline",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 183179,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.23573197092770215,
+        "painted_p95": 0.4957512786270868,
+        "max_score": 0.7545284758561708,
+        "file": "out/2026-10-27/oregon_cantharellus_subalbidus_2026-10-27.png",
+        "sha256": "052959cf81eaceab0426f8f1a8393b276d82dbb951e1c44731b88a4788ad25c0",
+        "overlay_file": "out/2026-10-27/oregon_cantharellus_subalbidus_2026-10-27.overlay.png",
+        "overlay_sha256": "0dfa9181e35a3e8be9f5419feb96f94cf89346cb42a0f563bafe802fe6892ea3",
+        "overlay_pixels": 183179
+      },
+      {
+        "id": "craterellus_tubaeformis",
+        "common_name": "Yellowfoot / Winter Chanterelle",
+        "scientific_name": "Craterellus tubaeformis",
+        "model": "timeline",
+        "pixels_assessed": 1381770,
+        "pixels_painted": 179197,
+        "pixels_unassessed": 0,
+        "painted_p50": 0.5311824503998518,
+        "painted_p95": 0.7640682420947302,
+        "max_score": 0.8753141068926978,
+        "file": "out/2026-10-27/oregon_craterellus_tubaeformis_2026-10-27.png",
+        "sha256": "2a7c09a24c47f0123240ed596edf0fe5a1b88e1e1884d45890727fc6ec351cc0",
+        "overlay_file": "out/2026-10-27/oregon_craterellus_tubaeformis_2026-10-27.overlay.png",
+        "overlay_sha256": "9f56d181f8e7aea7ad771b025fe28710643d71ee256b172c0015d2a75b156183",
+        "overlay_pixels": 179197
+      }
+    ],
+    "warnings": [
+      "3/200 grid points have no soil-moisture reading on their last day; the timeline moisture term falls back to the precipitation proxy there",
+      "the recorded revision e12977841a37 does not contain this module at all (checkout is on branch \"\"); source_digest unknown is what identifies this build",
+      "resolution: pixels 720 ft; land cover 256 ft; elevation 262 ft; WEATHER 52411 ft (0.4 deg lattice, interpolated, not downscaled to terrain) — the ground detail in this map is real, the weather behind it is regional",
+      "weather summary: 4 region(s) hold too few grid points to average — coast_range (0), willamette_valley (0), columbia_basin (0), blue_mountains (0); their figures are flagged thin and must be reported with the point count or not at all"
+    ],
+    "publishable": true
+  },
+  "images": [
+    {
+      "id": "craterellus_calicornucopioides",
+      "file": "fd0d5ff89afd-oregon_craterellus_calicornucopioides_2026-10-27.png",
+      "url_path": "2026-10-27/fd0d5ff89afd-oregon_craterellus_calicornucopioides_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4289729,
+      "published_bytes": 1502461,
+      "palette_colours": 256,
+      "render_sha256": "0974a47241095b4e0f09ff3ffe055370972fa3e1bf74d61685b80db1da15f7e8",
+      "published_sha256": "fd0d5ff89afd7a7984b3e2a65bcf0dc7c152fdddd0b4053ad7be829935628e49",
+      "origin_verified": true,
+      "overlay_file": "ee1715b43ee3-oregon_craterellus_calicornucopioides_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/ee1715b43ee3-oregon_craterellus_calicornucopioides_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 146270,
+      "overlay_render_sha256": "412b05ce4ee999f40df38b2e43519f11f5997332cd15a74767372520c40e5978",
+      "overlay_published_sha256": "ee1715b43ee38d27a6d11a69f24e730678904a5e8abe2440409995d00b39e352",
+      "overlay_pixels": 137741
+    },
+    {
+      "id": "lactarius_rubidus",
+      "file": "b1381052a035-oregon_lactarius_rubidus_2026-10-27.png",
+      "url_path": "2026-10-27/b1381052a035-oregon_lactarius_rubidus_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4321272,
+      "published_bytes": 1511951,
+      "palette_colours": 256,
+      "render_sha256": "7948071ae07e2e27d702acf53f56464bb15277d09cb24eb486c54eb8a20cf7f5",
+      "published_sha256": "b1381052a035bc94c4c5f67cdde03e295c1dff8ada03b6ffa5817a648c1725d1",
+      "origin_verified": true,
+      "overlay_file": "e232a301a85c-oregon_lactarius_rubidus_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/e232a301a85c-oregon_lactarius_rubidus_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 169799,
+      "overlay_render_sha256": "b3dc0ef2b8547ed7ba8c8bb02e097336566c5d5ce0ce8995f5b509e45064110d",
+      "overlay_published_sha256": "e232a301a85c8d87d8ddfa81f7db850f1624536e7fe187cf989f31dd6f91a636",
+      "overlay_pixels": 172459
+    },
+    {
+      "id": "sparassis_radicata",
+      "file": "f39bc05e70d3-oregon_sparassis_radicata_2026-10-27.png",
+      "url_path": "2026-10-27/f39bc05e70d3-oregon_sparassis_radicata_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4410590,
+      "published_bytes": 1530692,
+      "palette_colours": 256,
+      "render_sha256": "79e8f2fc0b14dfe09769ad676163ba761352aefe73bd41e5053e18cbeefb651b",
+      "published_sha256": "f39bc05e70d3b70da47786980a06bc59062f73f0f9c6d50233e887a3ddad2b44",
+      "origin_verified": true,
+      "overlay_file": "85b489045d27-oregon_sparassis_radicata_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/85b489045d27-oregon_sparassis_radicata_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 224648,
+      "overlay_render_sha256": "f1969626226bda7f93dc488241622a47509b8447b31590032bc15ad0cbaa8ca1",
+      "overlay_published_sha256": "85b489045d272e07a155100729c4f93148cf2b2ee78c424f83ee6c52c10f849b",
+      "overlay_pixels": 230292
+    },
+    {
+      "id": "cantharellus_cibarius",
+      "file": "85b886259f03-oregon_cantharellus_cibarius_2026-10-27.png",
+      "url_path": "2026-10-27/85b886259f03-oregon_cantharellus_cibarius_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4372648,
+      "published_bytes": 1499189,
+      "palette_colours": 256,
+      "render_sha256": "84c6252afacfc359d667f6a0f4fc192298e65070527acdfb53175b3fe99dc1f4",
+      "published_sha256": "85b886259f03adaf6619a95b31a7e16aa09d409766c904c7a2d64f78a61d620c",
+      "origin_verified": true,
+      "overlay_file": "2709138e90c1-oregon_cantharellus_cibarius_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/2709138e90c1-oregon_cantharellus_cibarius_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 224283,
+      "overlay_render_sha256": "cb9304fa7b91d91d5f85815460ab0c99f55a4b967a9929eddf7eac5cebafb572",
+      "overlay_published_sha256": "2709138e90c1acab5712f94b0c0699d94b04978ad199736c52faa4854c1f5804",
+      "overlay_pixels": 254631
+    },
+    {
+      "id": "laetiporus_conifericola",
+      "file": "5f8941185efe-oregon_laetiporus_conifericola_2026-10-27.png",
+      "url_path": "2026-10-27/5f8941185efe-oregon_laetiporus_conifericola_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4144839,
+      "published_bytes": 1494123,
+      "palette_colours": 256,
+      "render_sha256": "a6fc5cdb3abb98d27f49e1e3c88994a445ac9a679705ee55ccd51ba02d95a5ed",
+      "published_sha256": "5f8941185efefe9225b8505c99c5edcee54aad35cceeb87dafe454118f387e43",
+      "origin_verified": true,
+      "overlay_file": "d0d8cb6fc202-oregon_laetiporus_conifericola_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/d0d8cb6fc202-oregon_laetiporus_conifericola_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 42499,
+      "overlay_render_sha256": "4b62a78999bcff59ca7372b4cf0b0d528d8810f50753ae286e79806150c2bad0",
+      "overlay_published_sha256": "d0d8cb6fc2021c6a1ca049037dff69c8db9f83d24a895d1735c071d9381735e5",
+      "overlay_pixels": 25861
+    },
+    {
+      "id": "hydnum_repandum",
+      "file": "8cef2f296417-oregon_hydnum_repandum_2026-10-27.png",
+      "url_path": "2026-10-27/8cef2f296417-oregon_hydnum_repandum_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4389840,
+      "published_bytes": 1533236,
+      "palette_colours": 256,
+      "render_sha256": "86dac71cee606becc83d5462487b7c486f45617a158d21cc68890211b3acdf3e",
+      "published_sha256": "8cef2f29641707e0fe1df246924f95f620b3ffa8f91cc806c7181f7ba02635d1",
+      "origin_verified": true,
+      "overlay_file": "1a130e5d45f8-oregon_hydnum_repandum_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/1a130e5d45f8-oregon_hydnum_repandum_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 219576,
+      "overlay_render_sha256": "13f2ded5ce2859e5e4f309c8d39e416249f1dceb33fbdd66e9be17fff8c8e661",
+      "overlay_published_sha256": "1a130e5d45f8182fa832c4aedbcf8cfaed29c004c4e7051a44e30a8d67f254ba",
+      "overlay_pixels": 224065
+    },
+    {
+      "id": "hericium_abietis",
+      "file": "9ece85a3fbed-oregon_hericium_abietis_2026-10-27.png",
+      "url_path": "2026-10-27/9ece85a3fbed-oregon_hericium_abietis_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4479939,
+      "published_bytes": 1542404,
+      "palette_colours": 256,
+      "render_sha256": "4f20335404b098b39338ac696e25c9dae3bcd74c094e05a5622bc2c8ea001294",
+      "published_sha256": "9ece85a3fbedff2eec00c25360c4307c18e551c48d3775e68db0e444d350bde5",
+      "origin_verified": true,
+      "overlay_file": "cffacc4f83b3-oregon_hericium_abietis_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/cffacc4f83b3-oregon_hericium_abietis_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 289646,
+      "overlay_render_sha256": "7bd17c0ade8e84b55898e6d11a721b51531f094f5a4b6a58ea7cfdaa95926db8",
+      "overlay_published_sha256": "cffacc4f83b3b18407f6eb077fd83e66d0eeae3041e8f64f11e992748c3a3fb4",
+      "overlay_pixels": 398453
+    },
+    {
+      "id": "hypomyces_lactifluorum",
+      "file": "0fd8a2e1b4dd-oregon_hypomyces_lactifluorum_2026-10-27.png",
+      "url_path": "2026-10-27/0fd8a2e1b4dd-oregon_hypomyces_lactifluorum_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4357867,
+      "published_bytes": 1515680,
+      "palette_colours": 256,
+      "render_sha256": "140da74799b2414bfe710cc88f064db750290988b72f2da91792d8904b5d2403",
+      "published_sha256": "0fd8a2e1b4dddd165c3b1640ba6d75de9126f379994cef3d9a7a77dda8f88d91",
+      "origin_verified": true,
+      "overlay_file": "81af4cfd7450-oregon_hypomyces_lactifluorum_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/81af4cfd7450-oregon_hypomyces_lactifluorum_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 198995,
+      "overlay_render_sha256": "797ce08c545044d8d0a6b09e4ec729b474ea085292582e750859e7dbcf656508",
+      "overlay_published_sha256": "81af4cfd74506ee7f0e671aaad9297eac756a19322c6db70e62804ad0b4658c3",
+      "overlay_pixels": 203432
+    },
+    {
+      "id": "tricholoma_murrillianum",
+      "file": "af5a375ef37a-oregon_tricholoma_murrillianum_2026-10-27.png",
+      "url_path": "2026-10-27/af5a375ef37a-oregon_tricholoma_murrillianum_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4336765,
+      "published_bytes": 1516906,
+      "palette_colours": 256,
+      "render_sha256": "5cdb297189e2e146caf02802b49abc580555206062d7c239f738a207c04c5647",
+      "published_sha256": "af5a375ef37a191508ba99e13b22e58d8349249817e483f710d4315c00290766",
+      "origin_verified": true,
+      "overlay_file": "49e36e54cbbf-oregon_tricholoma_murrillianum_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/49e36e54cbbf-oregon_tricholoma_murrillianum_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 174318,
+      "overlay_render_sha256": "0d9ca4f20ffa17b9b0080f6b756c19b638cc7ec3f1367a192c2f0827355f2286",
+      "overlay_published_sha256": "49e36e54cbbf871c26ce74488506c414952b4ed7323165245ee5b89f535ee912",
+      "overlay_pixels": 169499
+    },
+    {
+      "id": "morchella_importuna",
+      "file": "c10d05e0e2fa-oregon_morchella_importuna_2026-10-27.png",
+      "url_path": "2026-10-27/c10d05e0e2fa-oregon_morchella_importuna_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4434320,
+      "published_bytes": 1520991,
+      "palette_colours": 256,
+      "render_sha256": "021f8f39cb808f77c334a53da3a53b988ca6f756d4dcc0ed6e275e3280eda27a",
+      "published_sha256": "c10d05e0e2fa88a57eafe8df281ae729d01a9788f6a1198fc0c94271009fdf6b",
+      "origin_verified": true,
+      "overlay_file": "bd3ef3d89ebb-oregon_morchella_importuna_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/bd3ef3d89ebb-oregon_morchella_importuna_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 261319,
+      "overlay_render_sha256": "f2e4c5e969837c6b4b3e0ca409fb3d50638c1abdba640f13a8161f9438f912a9",
+      "overlay_published_sha256": "bd3ef3d89ebbbc7709562169198f2facc4febf572fd06d0f2367e9cd9444aa82",
+      "overlay_pixels": 345176
+    },
+    {
+      "id": "pleurotus_ostreatus",
+      "file": "80c44c0c5bb7-oregon_pleurotus_ostreatus_2026-10-27.png",
+      "url_path": "2026-10-27/80c44c0c5bb7-oregon_pleurotus_ostreatus_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4579056,
+      "published_bytes": 1553115,
+      "palette_colours": 256,
+      "render_sha256": "35fba011e4fad6d092e1d5c78b98e8a1b0deeb4c1338d207cfddeba1065e84fe",
+      "published_sha256": "80c44c0c5bb7d8d1896b95325e58cd8c5cf275ee89f7f60ffd264bbfe3166ba0",
+      "origin_verified": true,
+      "overlay_file": "274056ce4738-oregon_pleurotus_ostreatus_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/274056ce4738-oregon_pleurotus_ostreatus_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 348880,
+      "overlay_render_sha256": "2869fd0cc6c71e2f6e491e150b3e2e59d1b4966f78e8b60d7907251c9129a65d",
+      "overlay_published_sha256": "274056ce4738f1342ead28d93711a4be195107bfa1754d8e5b66c15c39ee2f7c",
+      "overlay_pixels": 472371
+    },
+    {
+      "id": "gomphus_clavatus",
+      "file": "cb02c7a81f43-oregon_gomphus_clavatus_2026-10-27.png",
+      "url_path": "2026-10-27/cb02c7a81f43-oregon_gomphus_clavatus_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4324629,
+      "published_bytes": 1517361,
+      "palette_colours": 256,
+      "render_sha256": "1ff4b02cc30949d95635b0106657a413612f09a8228871549d99551bfd340ed9",
+      "published_sha256": "cb02c7a81f432aa1cc5f0b67fdfa1e445ee500ce6213ca13a272041fee9b2b93",
+      "origin_verified": true,
+      "overlay_file": "577ade043377-oregon_gomphus_clavatus_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/577ade043377-oregon_gomphus_clavatus_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 170247,
+      "overlay_render_sha256": "1f3d8d7bbe12e1d0b31c8b5ae3469f863bcd375240ec3aaf2224714e5d9bc4b3",
+      "overlay_published_sha256": "577ade0433776320d1de68ef35c7e4415ee7199ee4fe0ee0ba75c7b32616ee02",
+      "overlay_pixels": 164888
+    },
+    {
+      "id": "boletus_edulis",
+      "file": "2bf9ce8330ae-oregon_boletus_edulis_2026-10-27.png",
+      "url_path": "2026-10-27/2bf9ce8330ae-oregon_boletus_edulis_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4260180,
+      "published_bytes": 1512476,
+      "palette_colours": 256,
+      "render_sha256": "b68b5a6edaeafff6ab26adb94df76715a27e58f8460f5c55dca7cd2db23957a6",
+      "published_sha256": "2bf9ce8330aea9dd00fd53d2f7a075e0e11db0a51c7fbdd37877d888065fe1a8",
+      "origin_verified": true,
+      "overlay_file": "205ce2629dda-oregon_boletus_edulis_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/205ce2629dda-oregon_boletus_edulis_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 117376,
+      "overlay_render_sha256": "b34f221d30e09ebbee5ff64c2850d45b02215c753c603cbc05811f5679f6be9d",
+      "overlay_published_sha256": "205ce2629ddaa8d0c324995c84d83ff2e74449349bc6a87118d90a6ea60ef93a",
+      "overlay_pixels": 99804
+    },
+    {
+      "id": "coprinus_comatus",
+      "file": "6c4d8a5996af-oregon_coprinus_comatus_2026-10-27.png",
+      "url_path": "2026-10-27/6c4d8a5996af-oregon_coprinus_comatus_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4606285,
+      "published_bytes": 1572612,
+      "palette_colours": 256,
+      "render_sha256": "8c6bcfa8604ef103d59d7ab7d7429ec05586489a50ed266ae36f60c15c2c003b",
+      "published_sha256": "6c4d8a5996aff53cc5ba20aa3bfcc6a31ebb28fcf8473058cd71ec40b5dd35eb",
+      "origin_verified": true,
+      "overlay_file": "5d98b9d1f5b4-oregon_coprinus_comatus_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/5d98b9d1f5b4-oregon_coprinus_comatus_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 368102,
+      "overlay_render_sha256": "4b3c57437622c1ab82267f1b13d9179f2657c0e3957211a09d15c2883c565711",
+      "overlay_published_sha256": "5d98b9d1f5b4a2ca1b61f488ffedea9fd7f3177f7db374e129fdbaf8e238ede6",
+      "overlay_pixels": 542948
+    },
+    {
+      "id": "boletus_rex_veris",
+      "file": "51368c9d1ffb-oregon_boletus_rex_veris_2026-10-27.png",
+      "url_path": "2026-10-27/51368c9d1ffb-oregon_boletus_rex_veris_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4258396,
+      "published_bytes": 1512952,
+      "palette_colours": 256,
+      "render_sha256": "198d96f19e2217eee612ece6a56dd7fa150d5d2080deb56da60b34db261b3a1d",
+      "published_sha256": "51368c9d1ffb318587b21b3af01347ee0faabc2075372d98eac81e1428f0464d",
+      "origin_verified": true,
+      "overlay_file": "03bc578c9da1-oregon_boletus_rex_veris_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/03bc578c9da1-oregon_boletus_rex_veris_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 118046,
+      "overlay_render_sha256": "098bcf8a3dc1cae58e52e14847e8bfd2be3df3e95dc8a8454f30138c626df1db",
+      "overlay_published_sha256": "03bc578c9da110ff2c942ee95c03049172d6d03f7c5c28497ee91da9ab48aebc",
+      "overlay_pixels": 103938
+    },
+    {
+      "id": "cantharellus_subalbidus",
+      "file": "5088ae3f6ec0-oregon_cantharellus_subalbidus_2026-10-27.png",
+      "url_path": "2026-10-27/5088ae3f6ec0-oregon_cantharellus_subalbidus_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4331986,
+      "published_bytes": 1512470,
+      "palette_colours": 256,
+      "render_sha256": "052959cf81eaceab0426f8f1a8393b276d82dbb951e1c44731b88a4788ad25c0",
+      "published_sha256": "5088ae3f6ec0b8c0b60d370c403e1266b0f87e09722286787c34d0b7706b0b97",
+      "origin_verified": true,
+      "overlay_file": "65780d29ff55-oregon_cantharellus_subalbidus_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/65780d29ff55-oregon_cantharellus_subalbidus_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 181846,
+      "overlay_render_sha256": "0dfa9181e35a3e8be9f5419feb96f94cf89346cb42a0f563bafe802fe6892ea3",
+      "overlay_published_sha256": "65780d29ff551db7419f9dd940955f26818028151e39e205fe472ac08ebb4fc1",
+      "overlay_pixels": 183179
+    },
+    {
+      "id": "craterellus_tubaeformis",
+      "file": "8688f9b6e990-oregon_craterellus_tubaeformis_2026-10-27.png",
+      "url_path": "2026-10-27/8688f9b6e990-oregon_craterellus_tubaeformis_2026-10-27.png",
+      "width": 2913,
+      "height": 2184,
+      "source_bytes": 4337289,
+      "published_bytes": 1527611,
+      "palette_colours": 256,
+      "render_sha256": "2a7c09a24c47f0123240ed596edf0fe5a1b88e1e1884d45890727fc6ec351cc0",
+      "published_sha256": "8688f9b6e9904fc9800d0b837102e104c9035baf2d4ad65a967206e5703a8102",
+      "origin_verified": true,
+      "overlay_file": "6caf245c1305-oregon_craterellus_tubaeformis_2026-10-27.overlay.png",
+      "overlay_url_path": "2026-10-27/6caf245c1305-oregon_craterellus_tubaeformis_2026-10-27.overlay.png",
+      "overlay_verified": true,
+      "overlay_width": 2913,
+      "overlay_height": 2184,
+      "overlay_published_bytes": 187428,
+      "overlay_render_sha256": "9f56d181f8e7aea7ad771b025fe28710643d71ee256b172c0015d2a75b156183",
+      "overlay_published_sha256": "6caf245c13053c3c1abfa5faad6673c814bbfbd4860a2aa2b6c3148f2d2640dd",
+      "overlay_pixels": 179197
+    }
+  ],
+  "origin_uploaded": true,
+  "publish_notes": []
+}
