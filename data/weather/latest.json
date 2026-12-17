@@ -1,10 +1,10 @@
 {
-  "as_of_date": "2026-12-15",
-  "target_date": "2026-12-16",
+  "as_of_date": "2026-12-16",
+  "target_date": "2026-12-17",
   "lag_days_behind_target": 1,
-  "published_at": "2026-12-16T15:01:38.086Z",
-  "manifest_sha256": "33718f4fc8b62908057c2d302fea35c20c5be15a4921c0a284f9881a596ab2b4",
-  "run": "data/weather/runs/2026-12-15.json",
+  "published_at": "2026-12-17T14:39:34.532Z",
+  "manifest_sha256": "0b099fa540051215360a8ff42f9cbcecb802c978949ff2d0336045191d438d5e",
+  "run": "data/weather/runs/2026-12-16.json",
   "origin_uploaded": true,
   "publishable": true
 }
